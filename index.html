@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotorContent.nl — Social media content voor motorbedrijven</title>
+<meta name="description" content="MotorContent.nl helpt motorzaken, dealers, motorkledingwinkels en rijscholen met professionele korte video's voor Instagram, Facebook en TikTok. Vanaf €500 per maand.">
+<link rel="stylesheet" href="https://use.typekit.net/nji8yze.css">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --off-white: #f7f7f5;
+    --grey: #6b6b6b;
+    --grey-light: #e5e5e2;
+    --max: 1200px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "transducer", -apple-system, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--black); color: var(--white); }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  h1, h2, h3 {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  .serif { font-style: italic; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: transform 0.4s var(--ease), color 0.3s, border-color 0.3s, background-position 0.5s var(--ease), box-shadow 0.4s var(--ease);
+    cursor: pointer;
+    border: 1px solid var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-dark::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: -70%;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s var(--ease);
+    pointer-events: none;
+  }
+  .btn-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+  }
+  .btn-dark:hover::after { left: 135%; }
+  .btn-light {
+    background: linear-gradient(to right, var(--black) 50%, transparent 50%);
+    background-size: 205% 100%;
+    background-position: 100% 0;
+    color: var(--black);
+  }
+  .btn-light:hover {
+    background-position: 0 0;
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  .btn .arrow { transition: transform 0.4s var(--ease); }
+  .btn:hover .arrow { transform: translateX(5px); }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s;
+  }
+  header.scrolled { border-bottom-color: var(--grey-light); }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  .logo {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--black);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .nav-links a:not(.btn) {
+    font-size: 15px;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a:not(.btn):hover { color: var(--black); }
+  .nav .btn { padding: 11px 22px; font-size: 14px; }
+
+  /* mobile menu */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--black);
+    margin: 5px 0;
+    transition: transform 0.3s var(--ease), opacity 0.3s;
+  }
+  .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 180px 0 100px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-reel {
+    max-width: 460px;
+    justify-self: end;
+    width: 100%;
+  }
+  .hero-reel .placeholder { width: 100%; }
+  .hero-reel .reel-frame {
+    position: relative;
+  }
+  .hero-reel .play-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .hero-reel .play-badge span {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s var(--ease);
+  }
+  .hero-reel .reel-frame:hover .play-badge span { transform: scale(1.08); }
+  .hero-reel .reel-caption {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+  }
+  .hero-reel .reel-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hero-reel .reel-tag { color: var(--grey); }
+  .hero-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 4.4vw, 60px);
+    max-width: 16ch;
+    margin-bottom: 36px;
+  }
+  .hero h1 em {
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: clamp(19px, 2.2vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    max-width: 30ch;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .hero-text {
+    color: var(--grey);
+    max-width: 54ch;
+    margin-bottom: 36px;
+  }
+  .hero-price {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-price::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--black);
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .trustline {
+    font-size: 14px;
+    color: var(--grey);
+  }
+
+  /* hero image placeholder */
+  .hero-media {
+    margin-top: 90px;
+  }
+  .placeholder {
+    background: var(--off-white);
+    border: 1px solid var(--grey-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: #b5b5b0;
+    overflow: hidden;
+    position: relative;
+  }
+  .placeholder svg { opacity: 0.6; }
+  .placeholder-note {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ratio-wide { aspect-ratio: 16 / 8; border-radius: 4px; }
+  .ratio-tall { aspect-ratio: 9 / 16; border-radius: 4px; }
+  .ratio-portrait { aspect-ratio: 4 / 5; border-radius: 4px; }
+
+  /* ---------- Section basics ---------- */
+  section { padding: 120px 0; }
+  .section-head {
+    margin-bottom: 70px;
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 24px;
+  }
+  .section-head h2 {
+    font-size: clamp(28px, 3.8vw, 48px);
+    max-width: 22ch;
+  }
+  .section-head .sub {
+    margin-top: 22px;
+    color: var(--grey);
+    max-width: 52ch;
+    font-size: 18px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--grey-light);
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+
+  /* ---------- Aanbod ---------- */
+  .offer-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .offer-card {
+    border: 1px solid var(--black);
+    border-radius: 4px;
+    padding: 52px 46px;
+  }
+  .offer-card .plan-name {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 18px;
+  }
+  .offer-price {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-size: clamp(36px, 4.4vw, 50px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .offer-price span {
+    font-family: "transducer", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: none;
+    color: var(--grey);
+    letter-spacing: 0;
+  }
+  .offer-card ul {
+    list-style: none;
+    margin: 40px 0;
+    border-top: 1px solid var(--grey-light);
+  }
+  .offer-card li {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--grey-light);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: 16px;
+  }
+  .offer-card li::before {
+    content: "—";
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .offer-card .btn { width: 100%; justify-content: center; }
+
+  .offer-side h3 {
+    font-size: 22px;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  .need-list { list-style: none; }
+  .need-list li {
+    display: flex;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid var(--grey-light);
+    color: var(--grey);
+  }
+  .need-list li:last-child { border-bottom: 1px solid var(--grey-light); }
+  .need-list .num {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--black);
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .offer-side .side-note {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--grey);
+  }
+
+  /* ---------- Cases ---------- */
+  .cases { background: var(--off-white); }
+  .cases .placeholder { background: var(--white); }
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  a.case-item {
+    display: block;
+    text-decoration: none;
+    color: var(--black);
+  }
+  .case-client {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .case-client .client-name {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .case-client .client-type { font-size: 13px; color: var(--grey); }
+  .case-item .case-caption {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .case-item .case-views {
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .case-item .case-views svg { flex-shrink: 0; }
+  .case-item .case-link {
+    font-size: 13px;
+    color: var(--grey);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s;
+  }
+  .case-item .case-link .arrow { transition: transform 0.4s var(--ease); display: inline-block; }
+  a.case-item:hover .case-link { color: var(--black); }
+  a.case-item:hover .case-link .arrow { transform: translate(3px, -3px); }
+  a.case-item .placeholder { transition: border-color 0.3s; }
+  a.case-item:hover .placeholder { border-color: var(--black); }
+
+  /* ---------- Over mij ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 90px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--grey);
+    margin-bottom: 24px;
+    max-width: 56ch;
+  }
+  .about-text p strong { color: var(--black); font-weight: 500; }
+  .signature {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--grey-light);
+  }
+  .signature .name {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .signature .role {
+    font-size: 14px;
+    color: var(--grey);
+    margin-top: 4px;
+  }
+
+  /* ---------- Contact CTA ---------- */
+  .contact {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 140px 0;
+  }
+  .contact .section-label { color: #8a8a8a; }
+  .contact h2 {
+    font-size: clamp(30px, 4.4vw, 54px);
+    max-width: 20ch;
+    margin: 0 auto 28px;
+  }
+  .contact p {
+    color: #a3a3a3;
+    max-width: 46ch;
+    margin: 0 auto 44px;
+  }
+  .contact .btn-dark {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+  }
+  .contact .btn-dark:hover {
+    background: #e8e8e8;
+    box-shadow: 0 10px 28px rgba(255,255,255,0.12);
+  }
+  .contact .btn-dark::after {
+    background: linear-gradient(100deg, transparent, rgba(0,0,0,0.1), transparent);
+  }
+  .contact .sub-cta {
+    display: block;
+    margin-top: 28px;
+    color: #a3a3a3;
+    font-size: 15px;
+    text-decoration: none;
+    border-bottom: 1px solid #3a3a3a;
+    padding-bottom: 2px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .contact .sub-cta:hover { color: var(--white); border-color: var(--white); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 80px 0 50px;
+  }
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 60px;
+  }
+  .footer-brand .logo { font-size: 19px; }
+  .footer-brand p {
+    color: var(--grey);
+    font-size: 14px;
+    margin-top: 14px;
+    line-height: 1.7;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+    width: fit-content;
+  }
+  .footer-links a:hover { color: var(--black); }
+  .footer-bottom {
+    border-top: 1px solid var(--grey-light);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--grey);
+  }
+
+  /* ---------- Animatie ---------- */
+  .word {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    section { padding: 90px 0; }
+    .hero { padding: 150px 0 80px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+    .hero-reel { justify-self: start; max-width: 380px; }
+    .offer-grid, .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .case-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .about-media { max-width: 420px; }
+  }
+
+  @media (max-width: 720px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: fixed;
+      inset: 76px 0 auto 0;
+      background: var(--white);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 16px 24px 32px;
+      border-bottom: 1px solid var(--grey-light);
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .nav-links.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .nav-links a:not(.btn) {
+      font-size: 18px;
+      color: var(--black);
+      padding: 10px 0;
+    }
+    .nav-links .btn { margin-top: 12px; }
+    .offer-card { padding: 36px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="logo">MotorContent.nl</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#aanbod">Aanbod</a>
+      <a href="#cases">Cases</a>
+      <a href="#over-mij">Over mij</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-dark">Plan gratis content-scan</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="hero-label reveal">Voor en door motorrijders</p>
+        <h1 class="reveal d1">Social media content voor <em>motorbedrijven.</em></h1>
+        <p class="hero-sub reveal d2">Elke week zichtbaar op Instagram, Facebook en TikTok met professionele korte video&rsquo;s.</p>
+        <p class="hero-text reveal d2">MotorContent.nl helpt motorzaken, dealers, motorkledingwinkels en rijscholen met korte social media video&rsquo;s. We komen 1x per maand langs, filmen op locatie en maken 4 kant-en-klare video&rsquo;s die je direct kunt plaatsen.</p>
+        <p class="hero-price reveal d3">Vanaf &euro;500 per maand</p>
+        <div class="hero-ctas reveal d3">
+          <a href="#contact" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
+          <a href="#aanbod" class="btn btn-light">Bekijk het aanbod</a>
+        </div>
+        <p class="trustline reveal d3">Voor motorzaken, dealers, motorkledingwinkels en rijscholen.</p>
+      </div>
+
+      <div class="hero-reel reveal d2">
+        <div class="reel-frame">
+          <!-- Vervang deze placeholder later door:
+               <video class="ratio-tall" src="highlight-reel.mp4" autoplay muted loop playsinline style="width:100%;object-fit:cover;border-radius:4px;"></video> -->
+          <div class="placeholder ratio-tall">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+            <span class="placeholder-note">Video: highlight reel</span>
+          </div>
+          <div class="play-badge"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        </div>
+        <div class="reel-caption">
+          <span class="reel-title">Highlight reel</span>
+          <span class="reel-tag">9:16 &mdash; 30 sec</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media reveal">
+      <div class="placeholder ratio-wide">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+        <span class="placeholder-note">Beeld: filmen op locatie</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= AANBOD ================= -->
+<section id="aanbod">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-label">Aanbod</p>
+      <h2>Motor Content <span class="serif">Basis</span></h2>
+      <p class="sub">Een simpele social media oplossing voor motorbedrijven die elke week zichtbaar willen zijn.</p>
+    </div>
+
+    <div class="offer-grid">
+      <div class="offer-card reveal">
+        <p class="plan-name">Maandpakket</p>
+        <p class="offer-price">&euro;500 <span>per maand</span></p>
+        <ul>
+          <li>1 filmmoment per maand op locatie</li>
+          <li>4 korte video&rsquo;s per maand</li>
+          <li>Voor Instagram, Facebook en TikTok</li>
+          <li>Professionele apparatuur</li>
+          <li>Scripts en contentidee&euml;n</li>
+          <li>Hooks en captions</li>
+          <li>Editen en posten</li>
+          <li>Klaar om te plaatsen</li>
+        </ul>
+        <a href="#contact" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
+      </div>
+
+      <div class="offer-side reveal d1">
+        <h3>Wat we van jou nodig hebben</h3>
+        <ul class="need-list">
+          <li><span class="num">01</span> 1 medewerker of contactpersoon tijdens het filmen</li>
+          <li><span class="num">02</span> Toegang tot showroom, werkplaats, producten of voorraad</li>
+          <li><span class="num">03</span> Eventuele acties of onderwerpen die aandacht moeten krijgen</li>
+        </ul>
+        <p class="side-note">Meer niet. Wij regelen de rest: van idee tot kant-en-klare video.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASES ================= -->
+<section id="cases" class="cases">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-label">Cases</p>
+      <h2>Content die past bij de <span class="serif">motorwereld.</span></h2>
+      <p class="sub">Korte video&rsquo;s gemaakt op locatie &mdash; in de showroom, de werkplaats en op de weg.</p>
+    </div>
+
+    <div class="case-grid">
+      <!-- Per case: vervang de klantnaam, het aantal views en de href door de originele post-link -->
+      <a class="case-item reveal" href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <div class="case-client">
+          <span class="client-name">Klantnaam</span>
+          <span class="client-type">Motorzaak</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: showroom</span>
+        </div>
+        <div class="case-caption">
+          <span class="case-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>24.500 views</span>
+          <span class="case-link">Bekijk op Instagram <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+      <a class="case-item reveal d1" href="https://www.tiktok.com/" target="_blank" rel="noopener">
+        <div class="case-client">
+          <span class="client-name">Klantnaam</span>
+          <span class="client-type">Motordealer</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: werkplaats</span>
+        </div>
+        <div class="case-caption">
+          <span class="case-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>18.200 views</span>
+          <span class="case-link">Bekijk op TikTok <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+      <a class="case-item reveal d2" href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <div class="case-client">
+          <span class="client-name">Klantnaam</span>
+          <span class="client-type">Rijschool</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: team &amp; verhaal</span>
+        </div>
+        <div class="case-caption">
+          <span class="case-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>31.700 views</span>
+          <span class="case-link">Bekijk op Instagram <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OVER MIJ ================= -->
+<section id="over-mij">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-label">Over mij</p>
+      <h2>Achter <span class="serif">MotorContent.nl</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="placeholder ratio-portrait">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          <span class="placeholder-note">Foto: Faris Yousfi</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal d1">
+        <p>Ik combineer twee werelden die ik onwijs leuk vind: <strong>marketing en motoren</strong>.</p>
+        <p>Met ReMaDe Studio help ik lokale ondernemers en motorbedrijven met social media content, marketing en design die w&eacute;l opvalt. Geen verouderde marketing, saaie designs of generieke communicatie, maar content die laat zien <strong>wie je bent, wat je doet en waarom klanten voor jou moeten kiezen</strong>.</p>
+        <p>Zelf rij ik al 3 jaar motor en heb ik ook een heftig ongeluk meegemaakt. Daardoor begrijp ik nog beter hoe belangrijk <strong>vertrouwen, veiligheid en beleving</strong> zijn binnen de motorwereld.</p>
+        <p>Ik help motorzaken, dealers, motorkledingwinkels en rijscholen om zichtbaar te worden op een manier die echt past bij de branche. <strong>Persoonlijk, eerlijk en met aandacht voor het verhaal achter het bedrijf.</strong></p>
+        <div class="signature">
+          <p class="name">Faris Yousfi</p>
+          <p class="role">Eigenaar ReMaDe Studio</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="reveal d1">Elke week zichtbaar, zonder er zelf een contentmachine van te maken.</h2>
+    <p class="reveal d2">Plan een gratis content-scan. We kijken samen naar je huidige social media en wat er in jouw zaak te filmen valt. Vrijblijvend, binnen 30 minuten.</p>
+    <div class="reveal d3">
+      <a href="mailto:f.p.yousfi@gmail.com?subject=Gratis%20content-scan%20MotorContent.nl" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
+      <a href="mailto:f.p.yousfi@gmail.com" class="sub-cta">Of mail direct: f.p.yousfi@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">MotorContent.nl</a>
+        <p>Social media content voor motorbedrijven.<br>Een service van ReMaDe Studio.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#aanbod">Aanbod</a>
+        <a href="#cases">Cases</a>
+        <a href="#over-mij">Over mij</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:f.p.yousfi@gmail.com">E-mail</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MotorContent.nl &mdash; Faris Yousfi</span>
+      <span>Een service van ReMaDe Studio</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  // Sticky header border on scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    toggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  }));
+
+  // ---------- GSAP animaties ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (window.gsap && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Splits koppen in woorden voor de "acceleratie"-animatie
+    function splitWords(el) {
+      Array.from(el.childNodes).forEach(node => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(' '));
+            } else {
+              const s = document.createElement('span');
+              s.className = 'word';
+              s.textContent = part;
+              frag.appendChild(s);
+            }
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1) {
+          node.classList.add('word');
+        }
+      });
+      return el.querySelectorAll('.word');
+    }
+
+    // Tekst schuift binnen als een optrekkende motor: van links, licht scheef, dan strak
+    const rideIn = { x: -46, skewX: -8, opacity: 0, duration: 0.85, ease: 'power3.out' };
+
+    function slideIn(targets, opts = {}) {
+      const els = gsap.utils.toArray(targets).filter(Boolean);
+      if (!els.length) return;
+      gsap.from(els, Object.assign({
+        x: -34, opacity: 0, duration: 0.75, ease: 'power3.out', stagger: 0.08,
+        scrollTrigger: { trigger: els[0], start: 'top 88%', once: true }
+      }, opts));
+    }
+
+    function fadeIn(targets, opts = {}) {
+      const els = gsap.utils.toArray(targets).filter(Boolean);
+      if (!els.length) return;
+      gsap.from(els, Object.assign({
+        opacity: 0, duration: 1.2, ease: 'power2.out',
+        scrollTrigger: { trigger: els[0], start: 'top 88%', once: true }
+      }, opts));
+    }
+
+    // --- Hero (direct bij laden) ---
+    gsap.from(splitWords(document.querySelector('.hero h1')),
+      Object.assign({}, rideIn, { stagger: 0.05, delay: 0.15 }));
+    gsap.from(['.hero-label', '.hero-sub', '.hero-text', '.hero-price', '.hero-ctas', '.trustline'], {
+      x: -34, opacity: 0, duration: 0.75, ease: 'power3.out', stagger: 0.09, delay: 0.35
+    });
+    gsap.from('.hero-reel', { opacity: 0, duration: 1.3, ease: 'power2.out', delay: 0.6 });
+
+    // --- Koppen per sectie: woord voor woord ---
+    document.querySelectorAll('.section-head h2, .contact h2, .offer-side h3').forEach(h => {
+      gsap.from(splitWords(h), Object.assign({}, rideIn, {
+        stagger: 0.05,
+        scrollTrigger: { trigger: h, start: 'top 86%', once: true }
+      }));
+    });
+
+    // --- Tekstblokken ---
+    document.querySelectorAll('.section-head').forEach(head => {
+      slideIn(head.querySelectorAll('.section-label, .sub'), {
+        scrollTrigger: { trigger: head, start: 'top 86%', once: true }
+      });
+    });
+
+    // Aanbod
+    gsap.from('.offer-card', {
+      y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: '.offer-card', start: 'top 85%', once: true }
+    });
+    slideIn('.need-list li', { scrollTrigger: { trigger: '.need-list', start: 'top 85%', once: true } });
+    slideIn('.offer-side .side-note', { scrollTrigger: { trigger: '.offer-side', start: 'top 80%', once: true } });
+
+    // Cases: beeld fade, tekst schuift
+    document.querySelectorAll('.case-item').forEach((item, i) => {
+      const trig = { trigger: '.case-grid', start: 'top 85%', once: true };
+      fadeIn(item.querySelector('.placeholder'), { delay: i * 0.12, scrollTrigger: trig });
+      slideIn([item.querySelector('.case-client'), item.querySelector('.case-caption')], {
+        delay: i * 0.12, scrollTrigger: trig
+      });
+    });
+
+    // Overige beelden: simpele fade in
+    fadeIn('.hero-media .placeholder');
+    fadeIn('.about-media .placeholder');
+
+    // Over mij + contact tekst
+    slideIn('.about-text p, .about-text .signature', {
+      scrollTrigger: { trigger: '.about-text', start: 'top 85%', once: true }
+    });
+    slideIn('.contact > .wrap > p, .contact .btn, .contact .sub-cta', {
+      scrollTrigger: { trigger: '.contact', start: 'top 75%', once: true }
+    });
+  }
+</script>
+
+</body>
+</html>

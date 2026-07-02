@@ -1,0 +1,15 @@
+# Systeembestanden
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / tooling
+.vscode/
+.idea/
+.claude/
+
+# Dependencies (voor het geval je later tooling toevoegt)
+node_modules/
+
+# Logs
+*.log

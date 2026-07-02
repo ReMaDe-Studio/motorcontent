@@ -1,0 +1,16 @@
+# Netlify configuratie voor MotorContent.nl (statische site)
+
+[build]
+  publish = "."
+
+# Media lang cachen: bezoekers downloaden video's/foto's niet elke keer opnieuw
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML niet agressief cachen, zodat updates direct zichtbaar zijn
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
