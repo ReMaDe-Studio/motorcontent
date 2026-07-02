@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MotorContent.nl — Social media content voor motorbedrijven</title>
-<meta name="description" content="MotorContent.nl helpt motorzaken, dealers, motorkledingwinkels en rijscholen met professionele korte video's voor Instagram, Facebook en TikTok. Vanaf €500 per maand.">
+<meta name="description" content="MotorContent.nl helpt motorzaken, dealers en rijscholen met professionele korte video's voor Instagram, Facebook en TikTok. Vanaf €500 per maand.">
 <link rel="stylesheet" href="https://use.typekit.net/nji8yze.css">
 <style>
   :root {
@@ -13,6 +13,7 @@
     --off-white: #f7f7f5;
     --grey: #6b6b6b;
     --grey-light: #e5e5e2;
+    --accent: #edf425;
     --max: 1200px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -20,6 +21,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; max-width: 100%; }
 
   body {
     font-family: "transducer", -apple-system, sans-serif;
@@ -30,7 +32,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  ::selection { background: var(--black); color: var(--white); }
+  ::selection { background: var(--accent); color: var(--black); }
 
   .wrap {
     max-width: var(--max);
@@ -80,23 +82,30 @@
     pointer-events: none;
   }
   .btn-dark:hover {
+    background: var(--accent);
+    color: var(--black);
+    border-color: var(--accent);
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+    box-shadow: 0 10px 28px rgba(237, 244, 37, 0.4);
   }
   .btn-dark:hover::after { left: 135%; }
   .btn-light {
-    background: linear-gradient(to right, var(--black) 50%, transparent 50%);
+    background: linear-gradient(to right, var(--accent) 50%, transparent 50%);
     background-size: 205% 100%;
     background-position: 100% 0;
     color: var(--black);
   }
   .btn-light:hover {
     background-position: 0 0;
-    color: var(--white);
+    color: var(--black);
+    border-color: var(--accent);
     transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(237, 244, 37, 0.4);
   }
   .btn .arrow { transition: transform 0.4s var(--ease); }
   .btn:hover .arrow { transform: translateX(5px); }
+  .btn-dark .arrow { color: var(--accent); }
+  .btn-dark:hover .arrow { color: var(--black); }
 
   /* ---------- Header ---------- */
   header {
@@ -137,7 +146,20 @@
     transition: color 0.3s;
     position: relative;
   }
+  .nav-links a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
   .nav-links a:not(.btn):hover { color: var(--black); }
+  .nav-links a:not(.btn):hover::after { transform: scaleX(1); }
   .nav .btn { padding: 11px 22px; font-size: 14px; }
 
   /* mobile menu */
@@ -196,9 +218,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.4s var(--ease);
+    transition: transform 0.4s var(--ease), background 0.4s, color 0.4s;
   }
-  .hero-reel .reel-frame:hover .play-badge span { transform: scale(1.08); }
+  .hero-reel .reel-frame:hover .play-badge span {
+    transform: scale(1.08);
+    background: var(--accent);
+    color: var(--black);
+  }
   .hero-reel .reel-caption {
     margin-top: 14px;
     display: flex;
@@ -227,7 +253,12 @@
   }
   .hero h1 em {
     font-style: italic;
+    background: var(--accent);
+    padding: 0 0.06em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
+  .accent-text { color: var(--accent); }
   .hero-sub {
     font-size: clamp(19px, 2.2vw, 24px);
     font-weight: 600;
@@ -251,12 +282,6 @@
     align-items: center;
     gap: 10px;
   }
-  .hero-price::before {
-    content: "";
-    width: 32px;
-    height: 1px;
-    background: var(--black);
-  }
   .hero-ctas {
     display: flex;
     gap: 14px;
@@ -266,6 +291,40 @@
   .trustline {
     font-size: 14px;
     color: var(--grey);
+  }
+
+  /* Klanten-badge: sociaal bewijs met avatar-stack */
+  .trust-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar-stack {
+    display: flex;
+  }
+  .avatar-placeholder {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--off-white);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 1px var(--grey-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b5b5b0;
+    margin-left: -10px;
+  }
+  .avatar-placeholder:first-child { margin-left: 0; }
+  .avatar-placeholder svg { width: 15px; height: 15px; }
+  .stat-text {
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .stat-text strong {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    color: var(--black);
   }
 
   /* hero image placeholder */
@@ -408,60 +467,98 @@
     color: var(--grey);
   }
 
-  /* ---------- Cases ---------- */
-  .cases { background: var(--off-white); }
-  .cases .placeholder { background: var(--white); }
-  .case-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+  /* ---------- Reviews (testimonials) ---------- */
+  .cases {
+    background: var(--black);
+    color: var(--white);
   }
-  a.case-item {
-    display: block;
-    text-decoration: none;
-    color: var(--black);
+  .cases .section-label { color: #8a8a8a; }
+  .cases .section-head h2 { color: var(--white); }
+  .cases .section-head .sub { color: #a3a3a3; }
+
+  /* Carrousel (desktop): doorlopende rotatie van links naar rechts */
+  .case-carousel {
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
-  .case-client {
+  .case-track {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 14px;
+    align-items: stretch;
+    width: max-content;
+    animation: caseMarquee 70s linear infinite;
   }
-  .case-client .client-name {
+  .case-carousel:hover .case-track { animation-play-state: paused; }
+  .case-track .case-item {
+    flex: 0 0 380px;
+    margin-right: 24px;
+  }
+  @keyframes caseMarquee {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+
+  .case-item {
+    display: flex;
+    flex-direction: column;
+    background: #131313;
+    border: 1px solid #262626;
+    border-radius: 4px;
+    padding: 36px 32px;
+    transition: border-color 0.3s;
+  }
+  .case-item:hover { border-color: var(--accent); }
+  .quote-mark {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-style: italic;
+    font-size: 46px;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .quote-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #d4d4d0;
+    flex-grow: 1;
+    margin-bottom: 28px;
+  }
+  .quote-attribution {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid #262626;
+    padding-top: 18px;
+  }
+  .attr-avatar {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1c1c1c;
+    border: 1px solid #2c2c2c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #55554f;
+    overflow: hidden;
+  }
+  .attr-avatar svg { width: 18px; height: 18px; }
+  .attr-role {
+    display: block;
+    font-size: 12px;
+    color: #8a8a8a;
+    margin-bottom: 4px;
+  }
+  .attr-company {
     font-family: "transducer-extended", "transducer", sans-serif;
     font-weight: 800;
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.02em;
+    color: var(--white);
   }
-  .case-client .client-type { font-size: 13px; color: var(--grey); }
-  .case-item .case-caption {
-    margin-top: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  .case-item .case-views {
-    font-size: 14px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .case-item .case-views svg { flex-shrink: 0; }
-  .case-item .case-link {
-    font-size: 13px;
-    color: var(--grey);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: color 0.3s;
-  }
-  .case-item .case-link .arrow { transition: transform 0.4s var(--ease); display: inline-block; }
-  a.case-item:hover .case-link { color: var(--black); }
-  a.case-item:hover .case-link .arrow { transform: translate(3px, -3px); }
-  a.case-item .placeholder { transition: border-color 0.3s; }
-  a.case-item:hover .placeholder { border-color: var(--black); }
 
   /* ---------- Over mij ---------- */
   .about-grid {
@@ -519,12 +616,39 @@
     border-color: var(--white);
   }
   .contact .btn-dark:hover {
-    background: #e8e8e8;
-    box-shadow: 0 10px 28px rgba(255,255,255,0.12);
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px rgba(237, 244, 37, 0.35);
   }
   .contact .btn-dark::after {
     background: linear-gradient(100deg, transparent, rgba(0,0,0,0.1), transparent);
   }
+  .contact .btn-dark .arrow { color: var(--black); }
+
+  /* Mobiel: knop midden in beeld krijgt het hover-effect (geel + glow) */
+  .btn-dark.in-view {
+    background: var(--accent);
+    color: var(--black);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(237, 244, 37, 0.4);
+  }
+  .btn-dark.in-view::after { left: 135%; }
+  .btn-dark.in-view .arrow { color: var(--black); transform: translateX(5px); }
+  .btn-light.in-view {
+    background-position: 0 0;
+    color: var(--black);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(237, 244, 37, 0.4);
+  }
+  .btn-light.in-view .arrow { transform: translateX(5px); }
+  .contact .btn-dark.in-view {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px rgba(237, 244, 37, 0.35);
+  }
+
   .contact .sub-cta {
     display: block;
     margin-top: 28px;
@@ -591,6 +715,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .case-track { animation: none; }
+    .case-carousel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .case-track .case-clone { display: none; }
   }
 
   /* ---------- Responsive ---------- */
@@ -600,7 +727,22 @@
     .hero-grid { grid-template-columns: 1fr; gap: 60px; }
     .hero-reel { justify-self: start; max-width: 380px; }
     .offer-grid, .about-grid { grid-template-columns: 1fr; gap: 60px; }
-    .case-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .case-carousel {
+      overflow: visible;
+      padding: 0 24px;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .case-track {
+      flex-direction: column;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      animation: none;
+      transform: none;
+    }
+    .case-track .case-item { flex: none; width: 100%; margin-right: 0; margin-bottom: 44px; }
+    .case-track .case-clone { display: none; }
     .about-media { max-width: 420px; }
   }
 
@@ -633,6 +775,22 @@
     .nav-links .btn { margin-top: 12px; }
     .offer-card { padding: 36px 26px; }
   }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding: 130px 0 70px; }
+    .hero h1 { font-size: clamp(19px, 6.2vw, 34px); }
+    .hero-sub { font-size: 18px; }
+    .section-head { margin-bottom: 48px; }
+    .section-head h2 { font-size: clamp(19px, 6vw, 34px); }
+    .section-head .sub { font-size: 16px; }
+    .contact { padding: 100px 0; }
+    .contact h2 { font-size: clamp(19px, 6vw, 34px); }
+    .contact p { font-size: 15px; }
+    .offer-price { font-size: clamp(34px, 11vw, 44px); }
+    .signature .name { font-size: 18px; }
+    .footer-grid { flex-direction: column; gap: 32px; }
+  }
 </style>
 </head>
 <body>
@@ -646,7 +804,7 @@
     </button>
     <nav class="nav-links" id="navLinks">
       <a href="#aanbod">Aanbod</a>
-      <a href="#cases">Cases</a>
+      <a href="#cases">Reviews</a>
       <a href="#over-mij">Over mij</a>
       <a href="#contact">Contact</a>
       <a href="#contact" class="btn btn-dark">Plan gratis content-scan</a>
@@ -662,13 +820,19 @@
         <p class="hero-label reveal">Voor en door motorrijders</p>
         <h1 class="reveal d1">Social media content voor <em>motorbedrijven.</em></h1>
         <p class="hero-sub reveal d2">Elke week zichtbaar op Instagram, Facebook en TikTok met professionele korte video&rsquo;s.</p>
-        <p class="hero-text reveal d2">MotorContent.nl helpt motorzaken, dealers, motorkledingwinkels en rijscholen met korte social media video&rsquo;s. We komen 1x per maand langs, filmen op locatie en maken 4 kant-en-klare video&rsquo;s die je direct kunt plaatsen.</p>
+        <p class="hero-text reveal d2">MotorContent.nl helpt motorzaken, dealers en rijscholen met korte social media video&rsquo;s. We komen 1x per maand langs, filmen op locatie en maken 4 kant-en-klare video&rsquo;s die je direct kunt plaatsen.</p>
         <p class="hero-price reveal d3">Vanaf &euro;500 per maand</p>
         <div class="hero-ctas reveal d3">
           <a href="#contact" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
-          <a href="#aanbod" class="btn btn-light">Bekijk het aanbod</a>
         </div>
-        <p class="trustline reveal d3">Voor motorzaken, dealers, motorkledingwinkels en rijscholen.</p>
+        <div class="trust-stat reveal d3">
+          <div class="avatar-stack">
+            <span class="avatar-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+            <span class="avatar-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+            <span class="avatar-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+          </div>
+          <span class="stat-text"><strong>+22</strong> klanten geholpen</span>
+        </div>
       </div>
 
       <div class="hero-reel reveal d2">
@@ -738,59 +902,91 @@
   </div>
 </section>
 
-<!-- ================= CASES ================= -->
+<!-- ================= REVIEWS ================= -->
 <section id="cases" class="cases">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="section-label">Cases</p>
-      <h2>Content die past bij de <span class="serif">motorwereld.</span></h2>
-      <p class="sub">Korte video&rsquo;s gemaakt op locatie &mdash; in de showroom, de werkplaats en op de weg.</p>
+      <p class="section-label">Reviews</p>
+      <h2>Wat mensen over ons <span class="serif">vertellen.</span></h2>
+      <p class="sub">Klanten van MotorContent.nl en ReMaDe Studio over de samenwerking.</p>
     </div>
+  </div>
 
-    <div class="case-grid">
-      <!-- Per case: vervang de klantnaam, het aantal views en de href door de originele post-link -->
-      <a class="case-item reveal" href="https://www.instagram.com/" target="_blank" rel="noopener">
-        <div class="case-client">
-          <span class="client-name">Klantnaam</span>
-          <span class="client-type">Motorzaak</span>
+  <div class="case-carousel">
+    <div class="case-track">
+      <div class="case-item">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text">Faris is een jongeman, gedreven in zijn vak, betrouwbaar en erg creatief. Wij zijn erg blij dat we uiteindelijk een samenwerking met hem zijn aangegaan. Hij is ambitieus en vooral altijd meedenkend. Iemand waar je op kunt bouwen en zijn prijzen zijn ook goed.</p>
+        <div class="quote-attribution">
+          <div class="attr-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          </div>
+          <div class="attr-info">
+            <span class="attr-role">Directeur motorkledingzaak</span>
+            <span class="attr-company">Restyle Wear B.V.</span>
+          </div>
         </div>
-        <div class="placeholder ratio-tall">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-          <span class="placeholder-note">Video: showroom</span>
+      </div>
+      <div class="case-item">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text">Top samenwerking met Faris. Zowel in m&rsquo;n motor en entertainment bedrijven een fijne partner voor social media content!</p>
+        <div class="quote-attribution">
+          <div class="attr-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+          </div>
+          <div class="attr-info">
+            <span class="attr-company">Bike Company Motoren Soest</span>
+          </div>
         </div>
-        <div class="case-caption">
-          <span class="case-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>24.500 views</span>
-          <span class="case-link">Bekijk op Instagram <span class="arrow">&#8599;</span></span>
+      </div>
+      <div class="case-item">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text">Di&euml;theek is erg blij met het eindresultaat van de drie video&rsquo;s. We hebben ze al in gebruik!</p>
+        <div class="quote-attribution">
+          <div class="attr-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+          </div>
+          <div class="attr-info">
+            <span class="attr-company">Di&euml;theek Nederland</span>
+          </div>
         </div>
-      </a>
-      <a class="case-item reveal d1" href="https://www.tiktok.com/" target="_blank" rel="noopener">
-        <div class="case-client">
-          <span class="client-name">Klantnaam</span>
-          <span class="client-type">Motordealer</span>
+      </div>
+      <div class="case-item">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text">Het was een erg leuke en succesvolle fotoshoot! We zijn er blij mee.</p>
+        <div class="quote-attribution">
+          <div class="attr-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+          </div>
+          <div class="attr-info">
+            <span class="attr-company">Band Kasba</span>
+          </div>
         </div>
-        <div class="placeholder ratio-tall">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-          <span class="placeholder-note">Video: werkplaats</span>
+      </div>
+      <div class="case-item">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text">We hebben het genoegen gehad om op meerdere gelegenheden met Re-MaDe samen te werken en zijn altijd onder de indruk geweest van de kwaliteit van hun werk.</p>
+        <div class="quote-attribution">
+          <div class="attr-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+          </div>
+          <div class="attr-info">
+            <span class="attr-company">Galilee</span>
+          </div>
         </div>
-        <div class="case-caption">
-          <span class="case-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>18.200 views</span>
-          <span class="case-link">Bekijk op TikTok <span class="arrow">&#8599;</span></span>
+      </div>
+      <div class="case-item">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text">We hadden een geweldige ervaring tijdens het werken met Re-Made Studio. Ze waren professioneel en efficient, en we waren zeer tevreden met het werkproces.</p>
+        <div class="quote-attribution">
+          <div class="attr-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+          </div>
+          <div class="attr-info">
+            <span class="attr-company">Hublogiq</span>
+          </div>
         </div>
-      </a>
-      <a class="case-item reveal d2" href="https://www.instagram.com/" target="_blank" rel="noopener">
-        <div class="case-client">
-          <span class="client-name">Klantnaam</span>
-          <span class="client-type">Rijschool</span>
-        </div>
-        <div class="placeholder ratio-tall">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-          <span class="placeholder-note">Video: team &amp; verhaal</span>
-        </div>
-        <div class="case-caption">
-          <span class="case-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>31.700 views</span>
-          <span class="case-link">Bekijk op Instagram <span class="arrow">&#8599;</span></span>
-        </div>
-      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -815,7 +1011,7 @@
         <p>Ik combineer twee werelden die ik onwijs leuk vind: <strong>marketing en motoren</strong>.</p>
         <p>Met ReMaDe Studio help ik lokale ondernemers en motorbedrijven met social media content, marketing en design die w&eacute;l opvalt. Geen verouderde marketing, saaie designs of generieke communicatie, maar content die laat zien <strong>wie je bent, wat je doet en waarom klanten voor jou moeten kiezen</strong>.</p>
         <p>Zelf rij ik al 3 jaar motor en heb ik ook een heftig ongeluk meegemaakt. Daardoor begrijp ik nog beter hoe belangrijk <strong>vertrouwen, veiligheid en beleving</strong> zijn binnen de motorwereld.</p>
-        <p>Ik help motorzaken, dealers, motorkledingwinkels en rijscholen om zichtbaar te worden op een manier die echt past bij de branche. <strong>Persoonlijk, eerlijk en met aandacht voor het verhaal achter het bedrijf.</strong></p>
+        <p>Ik help motorzaken, dealers en rijscholen om zichtbaar te worden op een manier die echt past bij de branche. <strong>Persoonlijk, eerlijk en met aandacht voor het verhaal achter het bedrijf.</strong></p>
         <div class="signature">
           <p class="name">Faris Yousfi</p>
           <p class="role">Eigenaar ReMaDe Studio</p>
@@ -829,7 +1025,7 @@
 <section id="contact" class="contact">
   <div class="wrap">
     <p class="section-label reveal">Contact</p>
-    <h2 class="reveal d1">Elke week zichtbaar, zonder er zelf een contentmachine van te maken.</h2>
+    <h2 class="reveal d1">Elke week <span class="accent-text">zichtbaar</span>, zonder er zelf een contentmachine van te maken.</h2>
     <p class="reveal d2">Plan een gratis content-scan. We kijken samen naar je huidige social media en wat er in jouw zaak te filmen valt. Vrijblijvend, binnen 30 minuten.</p>
     <div class="reveal d3">
       <a href="mailto:f.p.yousfi@gmail.com?subject=Gratis%20content-scan%20MotorContent.nl" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
@@ -848,7 +1044,7 @@
       </div>
       <div class="footer-links">
         <a href="#aanbod">Aanbod</a>
-        <a href="#cases">Cases</a>
+        <a href="#cases">Reviews</a>
         <a href="#over-mij">Over mij</a>
         <a href="#contact">Contact</a>
       </div>
@@ -885,6 +1081,26 @@
     navLinks.classList.remove('open');
   }));
 
+  // ---------- Touch: knop midden in beeld speelt hover-effect af ----------
+  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    const btnObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
+    }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
+    document.querySelectorAll('.btn').forEach(b => btnObserver.observe(b));
+  }
+
+  // ---------- Cases carrousel: dupliceer kaarten voor naadloze loop ----------
+  const caseTrack = document.querySelector('.case-track');
+  if (caseTrack) {
+    caseTrack.querySelectorAll('.case-item').forEach(item => {
+      const clone = item.cloneNode(true);
+      clone.classList.add('case-clone');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('tabindex', '-1');
+      caseTrack.appendChild(clone);
+    });
+  }
+
   // ---------- GSAP animaties ----------
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -916,13 +1132,13 @@
     }
 
     // Tekst schuift binnen als een optrekkende motor: van links, licht scheef, dan strak
-    const rideIn = { x: -46, skewX: -8, opacity: 0, duration: 0.85, ease: 'power3.out' };
+    const rideIn = { x: -46, skewX: -8, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' };
 
     function slideIn(targets, opts = {}) {
       const els = gsap.utils.toArray(targets).filter(Boolean);
       if (!els.length) return;
       gsap.from(els, Object.assign({
-        x: -34, opacity: 0, duration: 0.75, ease: 'power3.out', stagger: 0.08,
+        x: -34, opacity: 0, duration: 0.75, ease: 'power3.out', stagger: 0.08, clearProps: 'transform',
         scrollTrigger: { trigger: els[0], start: 'top 88%', once: true }
       }, opts));
     }
@@ -939,8 +1155,8 @@
     // --- Hero (direct bij laden) ---
     gsap.from(splitWords(document.querySelector('.hero h1')),
       Object.assign({}, rideIn, { stagger: 0.05, delay: 0.15 }));
-    gsap.from(['.hero-label', '.hero-sub', '.hero-text', '.hero-price', '.hero-ctas', '.trustline'], {
-      x: -34, opacity: 0, duration: 0.75, ease: 'power3.out', stagger: 0.09, delay: 0.35
+    gsap.from(['.hero-label', '.hero-sub', '.hero-text', '.hero-price', '.hero-ctas', '.trust-stat'], {
+      x: -34, opacity: 0, duration: 0.75, ease: 'power3.out', stagger: 0.09, delay: 0.35, clearProps: 'transform'
     });
     gsap.from('.hero-reel', { opacity: 0, duration: 1.3, ease: 'power2.out', delay: 0.6 });
 
@@ -967,14 +1183,8 @@
     slideIn('.need-list li', { scrollTrigger: { trigger: '.need-list', start: 'top 85%', once: true } });
     slideIn('.offer-side .side-note', { scrollTrigger: { trigger: '.offer-side', start: 'top 80%', once: true } });
 
-    // Cases: beeld fade, tekst schuift
-    document.querySelectorAll('.case-item').forEach((item, i) => {
-      const trig = { trigger: '.case-grid', start: 'top 85%', once: true };
-      fadeIn(item.querySelector('.placeholder'), { delay: i * 0.12, scrollTrigger: trig });
-      slideIn([item.querySelector('.case-client'), item.querySelector('.case-caption')], {
-        delay: i * 0.12, scrollTrigger: trig
-      });
-    });
+    // Cases carrousel: rustige fade-in van het geheel
+    fadeIn('.case-carousel', { scrollTrigger: { trigger: '#cases', start: 'top 80%', once: true } });
 
     // Overige beelden: simpele fade in
     fadeIn('.hero-media .placeholder');
