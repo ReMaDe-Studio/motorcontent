@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instagram voor motorbedrijven: de beginnersgids | MotorContent.nl</title>
+<meta content="Praktische gids voor motorzaken, dealers, werkplaatsen en rijscholen die Instagram willen gebruiken voor meer zichtbaarheid, vertrouwen en aanvragen." name="description"/>
+<link href="https://use.typekit.net/nji8yze.css" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --off-white: #f7f7f5;
+    --grey: #6b6b6b;
+    --grey-light: #e5e5e2;
+    --accent: #edf425;
+    --max: 1200px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+
+  body {
+    font-family: "transducer", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: var(--black); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  h1, h2, h3, h4 {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+  }
+
+  .serif { font-style: italic; }
+  .accent-text { color: var(--accent); }
+  .mini-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 18px;
+  }
+
+  /* ---------- Buttons from index ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 32px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: transform 0.4s var(--ease), color 0.3s, border-color 0.3s, background-position 0.5s var(--ease), box-shadow 0.4s var(--ease);
+    cursor: pointer;
+    border: 1px solid var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-dark::after {
+    content: "";
+    position: absolute;
+    top: -10%; bottom: -10%; left: -70%;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s var(--ease);
+    pointer-events: none;
+  }
+  .btn-dark:hover, .btn-dark.in-view {
+    background: var(--accent);
+    color: var(--black);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(237, 244, 37, 0.4);
+  }
+  .btn-dark:hover::after, .btn-dark.in-view::after { left: 135%; }
+  .btn .arrow { transition: transform 0.4s var(--ease); }
+  .btn:hover .arrow, .btn.in-view .arrow { transform: translateX(5px); }
+  .btn-dark .arrow { color: var(--accent); }
+  .btn-dark:hover .arrow, .btn-dark.in-view .arrow { color: var(--black); }
+
+  /* ---------- Header from index ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s;
+  }
+  header.scrolled { border-bottom-color: var(--grey-light); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--black);
+  }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a:not(.btn) {
+    font-size: 15px;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+  .nav-links a:not(.btn):hover { color: var(--black); }
+  .nav-links a:not(.btn):hover::after { transform: scaleX(1); }
+  .nav .btn { padding: 11px 22px; font-size: 13px; }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .menu-toggle span { display: block; width: 22px; height: 1.5px; background: var(--black); margin: 5px 0; transition: transform 0.3s var(--ease), opacity 0.3s; }
+  .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ---------- Blog hero ---------- */
+  .blog-hero { padding: 170px 0 84px; }
+  .blog-hero-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 70px;
+    align-items: center;
+  }
+  .hero-label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 32px;
+  }
+  .blog-hero h1 {
+    font-size: clamp(36px, 4.9vw, 72px);
+    max-width: 14ch;
+    margin-bottom: 34px;
+  }
+  .blog-hero h1 em {
+    font-style: italic;
+    background: var(--accent);
+    padding: 0 0.06em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hero-sub {
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 600;
+    max-width: 40ch;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .hero-text { color: var(--grey); max-width: 58ch; margin-bottom: 34px; }
+  .blog-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .blog-meta span {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 1px solid var(--grey-light);
+    border-radius: 100px;
+    padding: 9px 14px;
+    color: var(--grey);
+  }
+  .blog-meta strong { color: var(--black); }
+  .hero-card {
+    border: 1px solid var(--black);
+    border-radius: 4px;
+    padding: 42px 38px;
+    background: var(--white);
+    position: relative;
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    background: var(--accent);
+    z-index: -1;
+    border-radius: 4px;
+  }
+  .hero-card h2 { font-size: clamp(22px, 2.2vw, 32px); margin-bottom: 26px; }
+  .hero-checklist { list-style: none; margin: 0; padding: 0; }
+  .hero-checklist li {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--grey-light);
+    color: var(--grey);
+  }
+  .hero-checklist li:last-child { border-bottom: 1px solid var(--grey-light); }
+  .hero-checklist li::before { content: "—"; color: var(--black); font-weight: 800; flex-shrink: 0; }
+
+  .divider { height: 1px; background: var(--grey-light); max-width: var(--max); margin: 0 auto; }
+
+  /* ---------- Article layout ---------- */
+  .blog-section { padding: 92px 0 120px; }
+  .blog-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 300px;
+    gap: 90px;
+    align-items: start;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .blog-content { counter-reset: section; }
+  .blog-content > *:first-child { margin-top: 0; }
+  .blog-content p { margin-bottom: 22px; color: #303030; }
+  .blog-content .lead {
+    font-size: clamp(19px, 2vw, 22px);
+    line-height: 1.55;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+  .blog-content h2 {
+    font-size: clamp(26px, 3vw, 44px);
+    margin: 86px 0 26px;
+    padding-top: 34px;
+    border-top: 1px solid var(--grey-light);
+    position: relative;
+  }
+  .blog-content h2::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero);
+    display: block;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--grey);
+    margin-bottom: 18px;
+  }
+  .blog-content h3 { font-size: clamp(19px, 2vw, 27px); margin: 46px 0 18px; }
+  .blog-content h4 { font-size: 18px; margin: 34px 0 16px; }
+  .blog-content strong { font-weight: 800; color: var(--black); }
+  .blog-content em { font-style: italic; }
+  .blog-content a { color: var(--black); text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  .blog-content a:hover { color: var(--black); background: var(--accent); }
+
+  .blog-content ul, .blog-content ol { margin: 30px 0 38px; padding: 0; list-style: none; }
+  .blog-content li {
+    position: relative;
+    padding: 14px 0 14px 34px;
+    border-top: 1px solid var(--grey-light);
+    color: #303030;
+  }
+  .blog-content li:last-child { border-bottom: 1px solid var(--grey-light); }
+  .blog-content ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    color: var(--black);
+    font-weight: 800;
+  }
+  .blog-content ol { counter-reset: list; }
+  .blog-content ol li { padding-left: 52px; }
+  .blog-content ol li::before {
+    counter-increment: list;
+    content: counter(list, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 800;
+    color: var(--black);
+  }
+  blockquote {
+    border-left: 4px solid var(--accent);
+    padding: 22px 0 22px 28px;
+    margin: 42px 0;
+    font-style: italic;
+    color: var(--grey);
+    background: linear-gradient(90deg, var(--off-white), transparent);
+  }
+  .box {
+    background: var(--off-white);
+    padding: 28px;
+    border-radius: 4px;
+    margin: 32px 0 42px;
+    border-left: 4px solid var(--accent);
+  }
+  .box p:last-child { margin-bottom: 0; }
+
+  .strategy-card {
+    background: var(--black);
+    color: var(--white);
+    padding: 44px 40px;
+    border-radius: 4px;
+    margin: 60px 0 80px;
+  }
+  .strategy-card .mini-label { color: #8a8a8a; }
+  .strategy-card h2 {
+    color: var(--white);
+    margin: 0 0 34px;
+    padding: 0;
+    border: 0;
+    font-size: clamp(24px, 2.8vw, 38px);
+    max-width: 18ch;
+  }
+  .strategy-card h2::before { display: none; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .summary-grid div { border-top: 1px solid #282828; padding-top: 18px; }
+  .summary-grid strong {
+    display: block;
+    color: var(--accent);
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+  .summary-grid span { color: #d4d4d0; font-size: 15px; line-height: 1.55; display: block; }
+
+  .inline-cta {
+    margin: 90px 0 70px;
+    padding: 48px 42px;
+    border: 1px solid var(--black);
+    border-radius: 4px;
+    background: var(--white);
+  }
+  .inline-cta h2 { margin: 0 0 22px; padding: 0; border: 0; max-width: 18ch; }
+  .inline-cta h2::before { display: none; }
+  .inline-cta p { color: var(--grey); max-width: 52ch; }
+
+  /* ---------- TOC ---------- */
+  .toc {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    padding: 28px;
+    background: var(--off-white);
+    border-radius: 4px;
+    border-left: 4px solid var(--accent);
+  }
+  .toc-title {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 18px;
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list li { margin: 0; border: 0; padding: 0; }
+  .toc-list a {
+    display: block;
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.45;
+    padding: 8px 0;
+    transition: color 0.25s, transform 0.25s;
+  }
+  .toc-list a:hover, .toc-list a.active { color: var(--black); transform: translateX(5px); font-weight: 700; }
+  .toc-cta { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--grey-light); }
+  .toc-cta p { font-size: 13px; color: var(--grey); margin-bottom: 8px; }
+  .toc-cta a { font-size: 13px; font-weight: 800; color: var(--black); text-decoration: none; }
+
+  /* ---------- Contact CTA from index ---------- */
+  .contact { background: var(--black); color: var(--white); text-align: center; padding: 140px 0; }
+  .contact .section-label { color: #8a8a8a; }
+  .contact h2 { font-size: clamp(30px, 4.4vw, 54px); max-width: 20ch; margin: 0 auto 28px; }
+  .contact p { color: #a3a3a3; max-width: 48ch; margin: 0 auto 44px; }
+  .contact .btn-dark { background: var(--white); color: var(--black); border-color: var(--white); }
+  .contact .btn-dark:hover, .contact .btn-dark.in-view { background: var(--accent); border-color: var(--accent); box-shadow: 0 10px 28px rgba(237,244,37,0.35); }
+  .contact .btn-dark::after { background: linear-gradient(100deg, transparent, rgba(0,0,0,0.1), transparent); }
+  .contact .btn-dark .arrow { color: var(--black); }
+  .sub-cta {
+    display: block;
+    margin: 28px auto 0;
+    color: #a3a3a3;
+    font-size: 15px;
+    text-decoration: none;
+    border-bottom: 1px solid #3a3a3a;
+    padding-bottom: 2px;
+    width: fit-content;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .sub-cta:hover { color: var(--white); border-color: var(--white); }
+
+  /* ---------- Footer from index ---------- */
+  footer { padding: 80px 0 50px; }
+  .footer-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; padding-bottom: 60px; }
+  .footer-brand .logo { font-size: 19px; }
+  .footer-brand p { color: var(--grey); font-size: 14px; margin-top: 14px; line-height: 1.7; }
+  .footer-links { display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { color: var(--grey); text-decoration: none; font-size: 15px; transition: color 0.3s; width: fit-content; }
+  .footer-links a:hover { color: var(--black); }
+  .footer-bottom { border-top: 1px solid var(--grey-light); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--grey); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  @media (max-width: 1040px) {
+    .blog-hero-grid, .blog-wrapper { grid-template-columns: 1fr; gap: 56px; }
+    .toc { position: static; order: -1; }
+    .hero-card { max-width: 560px; }
+  }
+
+  @media (max-width: 720px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: fixed;
+      inset: 76px 0 auto 0;
+      background: var(--white);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 16px 24px 32px;
+      border-bottom: 1px solid var(--grey-light);
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .nav-links a:not(.btn) { font-size: 18px; color: var(--black); padding: 10px 0; }
+    .nav-links .btn { margin-top: 12px; }
+    .blog-hero { padding: 132px 0 66px; }
+    .blog-hero h1 { font-size: clamp(31px, 9.2vw, 48px); }
+    .hero-card { padding: 34px 26px; }
+    .hero-card::before { inset: 10px -8px -8px 10px; }
+    .blog-section { padding: 70px 0 90px; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .strategy-card, .inline-cta { padding: 34px 24px; }
+    .blog-content h2 { margin-top: 68px; }
+    .contact { padding: 100px 0; }
+    .contact h2 { font-size: clamp(28px, 8vw, 38px); }
+    .footer-grid { flex-direction: column; gap: 32px; }
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 20px; }
+    body { font-size: 16px; }
+    .blog-meta span { width: fit-content; }
+    .blog-content .lead { font-size: 18px; }
+    .blog-content li { padding-left: 28px; }
+    .blog-content ol li { padding-left: 46px; }
+    .toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<header id="header">
+<div class="wrap nav">
+<a class="logo" href="/">MotorContent.nl</a>
+<button aria-expanded="false" aria-label="Menu" class="menu-toggle" id="menuToggle">
+<span></span><span></span><span></span>
+</button>
+<nav class="nav-links" id="navLinks">
+<a href="/">Home</a>
+<a href="#artikel">Gids</a>
+<a href="#content-ideeen">Ideeën</a>
+<a href="#contact">Contact</a>
+<a class="btn btn-dark" href="#contact">Plan gratis content-scan</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="blog-hero">
+<div class="wrap">
+<div class="blog-hero-grid">
+<div class="hero-content reveal visible">
+<p class="hero-label">Gids voor motorbedrijven</p>
+<h1>Instagram voor <em>motorbedrijven</em></h1>
+<p class="hero-sub">De praktische beginnersgids voor meer zichtbaarheid, vertrouwen en aanvragen via Instagram.</p>
+<p class="hero-text">Geen vage marketingpraat. Gewoon helder uitgelegd hoe motorzaken, dealers, werkplaatsen en rijscholen content kunnen maken die voelt als een verlengstuk van de showroom.</p>
+<div class="blog-meta">
+<span><strong>Update:</strong> 2 juli 2026</span>
+<span><strong>Leestijd:</strong> 15 min</span>
+<span><strong>Voor:</strong> motorzaken, dealers &amp; rijscholen</span>
+</div>
+<a class="btn btn-dark" href="#artikel">Lees de gids <span class="arrow">→</span></a>
+</div>
+<div class="hero-card reveal visible">
+<p class="mini-label">Wat je leert</p>
+<h2>Van losse posts naar een pagina die vertrouwen opbouwt.</h2>
+<ul class="hero-checklist">
+<li>Hoe je profiel direct duidelijk wordt.</li>
+<li>Welke content werkt voor bereik, vertrouwen en aanvragen.</li>
+<li>Hoe je lokaal zichtbaar wordt zonder cringe trends.</li>
+<li>Hoe je meet of Instagram echt iets oplevert.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<section class="blog-section">
+<div class="wrap">
+<div class="blog-wrapper">
+<article class="blog-content" id="artikel">
+<p class="lead">Je hebt het vast al vaker gehoord: "Je moet echt meer met Instagram doen."</p>
+<p class="lead">Dus je post af en toe een foto van een motor in de showroom, een story van een aflevering of een filmpje uit de werkplaats. En dan gebeurt er vaak weinig. Een paar likes, misschien een reactie van een vaste klant, maar geen stroom aan nieuwe aanvragen.</p>
+<p class="lead">Veel motorbedrijven denken daardoor dat Instagram niet werkt. Of dat het alleen werkt als je gekke trends doet, danst op TikTok-audio's of fulltime content maakt.</p>
+<p><strong>Maar dat is niet waar.</strong></p>
+<p>Voor motorbedrijven draait Instagram niet om zomaar viral gaan. Het draait om vertrouwen, herkenbaarheid en top-of-mind blijven bij motorrijders in jouw regio. Mensen plannen geen proefrit, aankoop, rijles of onderhoudsbeurt bij de eerste beste zaak. Ze willen weten bij wie ze terechtkomen. Ze willen gevoel krijgen bij de mensen, de service, de voorraad en de sfeer.</p>
+<p>Daarom is Instagram juist zo sterk voor motorbedrijven.</p>
+<p>Of je nu een motorzaak, occasion dealer, werkplaats, rijschool of custom garage bent: jouw bedrijf heeft waarschijnlijk veel meer content dan je denkt. De showroom, afleveringen, nieuwe voorraad, onderhoud, klanten, tips, medewerkers, events, testritten en achter-de-schermen momenten zijn allemaal waardevolle content.</p>
+<p>In deze gids leggen we uit hoe je Instagram slim inzet als motorbedrijf.</p>
+<p><em>Niet met vage marketingtaal. Gewoon praktisch.</em></p>
+<div class="strategy-card intro-summary reveal">
+<p class="mini-label">Kort samengevat</p>
+<h2>Instagram werkt voor motorbedrijven wanneer je laat zien wie je bent, wat je doet en waarom klanten jou kunnen vertrouwen.</h2>
+<div class="summary-grid">
+<div><strong>01</strong><span>Maak je profiel direct duidelijk.</span></div>
+<div><strong>02</strong><span>Film showroom, werkplaats en mensen.</span></div>
+<div><strong>03</strong><span>Gebruik Reels voor bereik en stories voor vertrouwen.</span></div>
+</div>
+</div>
+<h2 id="waarom-instagram">Waarom Instagram belangrijk is voor motorbedrijven</h2>
+<p>Motoren zijn emotie. Niemand koopt een motor omdat het alleen praktisch is. Een motor koop je omdat je iets voelt. Vrijheid, snelheid, stijl, avontuur, identiteit of gewoon pure liefhebberij.</p>
+<p>Dat maakt de motorbranche perfect voor social media.</p>
+<p>Een goede Instagram-pagina laat niet alleen zien wat je verkoopt, maar ook wie je bent. Klanten krijgen alvast gevoel bij je bedrijf voordat ze langskomen. Ze zien de mensen achter de zaak, de motoren die binnenkomen, de kwaliteit van je werk en de community om je heen.</p>
+<p>Voor motorbedrijven kan Instagram helpen met:</p>
+<ul>
+<li>Meer lokale zichtbaarheid</li>
+<li>Meer aanvragen voor occasions</li>
+<li>Meer vertrouwen bij nieuwe klanten</li>
+<li>Meer showroombezoek</li>
+<li>Meer werkplaatsafspraken</li>
+<li>Meer aanvragen voor proefritten, onderhoud en occasions</li>
+<li>Meer community rondom je bedrijf</li>
+<li>Meer herkenbaarheid in de regio</li>
+</ul>
+<p>Het belangrijkste is dat je stopt met Instagram zien als alleen een plek om "iets te posten". Zie het als een digitaal verlengstuk van je showroom.</p>
+<h2 id="profiel-basis">De basis: zorg dat je profiel direct duidelijk is</h2>
+<p>Wanneer iemand je Instagram-profiel opent, moet binnen drie seconden duidelijk zijn wie je bent, wat je doet en waarom iemand jou moet volgen of bezoeken.</p>
+<p>Veel motorbedrijven maken hun profiel te vaag. Er staat alleen een bedrijfsnaam, een paar emoji's en een link naar de website. Dat is zonde.</p>
+<p><strong>Je profiel moet werken als een mini-landingspagina.</strong></p>
+<h3 id="gebruikersnaam">Je gebruikersnaam</h3>
+<p>Kies een gebruikersnaam die makkelijk te onthouden en uit te spreken is. Vermijd rare tekens, lange underscores of onnodige cijfers.</p>
+<p><strong>Goede voorbeelden:</strong></p>
+<ul>
+<li>@motorenzaaknaam</li>
+<li>@zaaknaammotoren</li>
+<li>@motorbedrijfsoest</li>
+<li>@motorserviceamsterdam</li>
+<li>@zaaknaam.nl</li>
+<li>@zaaknaam_official, alleen als het echt nodig is</li>
+</ul>
+<p><strong>Minder sterk:</strong></p>
+<ul>
+<li>@zaaknaam_123</li>
+<li>@zaak.naam.motoren.official</li>
+<li>@motorenverkoop2026</li>
+<li>@de_echte_zaaknaam</li>
+</ul>
+<p>Als mensen je naam mondeling moeten kunnen doorgeven in de showroom, moet het simpel zijn. "Volg ons op Instagram, zaaknaam motoren aan elkaar" werkt beter dan een naam die je moet spellen.</p>
+<h2 id="instagram-bio">Wat zet je in je Instagram-bio?</h2>
+<p>Je bio moet kort en concreet zijn. Geen lange zinnen. Geen onduidelijke slogans. Vertel gewoon wat je doet, waar je zit en waarom iemand bij jou moet zijn.</p>
+<p><strong>Gebruik deze structuur:</strong></p>
+<ul>
+<li><strong>Soort motorbedrijf + locatie</strong></li>
+<li><strong>Wat maakt jullie sterk?</strong></li>
+<li><strong>Call-to-action</strong></li>
+</ul>
+<p><strong>Voorbeeld voor een motorzaak:</strong></p>
+<div class="box">
+<p><strong>Motorzaak in Soest | Bike Company</strong><br/>
+          Occasions, onderhoud en advies voor echte motorrijders<br/>
+          Bekijk onze voorraad of kom langs in de showroom</p>
+</div>
+
+
+<p><strong>Voorbeeld voor een werkplaats:</strong></p>
+<div class="box">
+<p><strong>Motorwerkplaats Amsterdam</strong><br/>
+          Onderhoud, banden, diagnose en reparatie<br/>
+          Stuur ons een DM voor een afspraak</p>
+</div>
+<p><strong>Voorbeeld voor een rijschool:</strong></p>
+<div class="box">
+<p><strong>Motorrijschool Utrecht</strong><br/>
+          Van eerste les tot A-rijbewijs<br/>
+          Plan je proefles via de link hieronder</p>
+</div>
+<p>Maak het dus niet mooier dan nodig. Duidelijkheid verkoopt.</p>
+<h2 id="profielfoto">Profielfoto: logo of gezicht?</h2>
+<p>Voor de meeste motorbedrijven is een duidelijk logo de beste keuze. Zorg dat het logo goed leesbaar is in een kleine ronde profielfoto.</p>
+<p>Gebruik geen foto van je hele gevel met tekst erop. Dat wordt te klein. Gebruik liever een strak beeldmerk, korte bedrijfsnaam of herkenbaar logo.</p>
+<p>Een foto van een persoon kan ook werken als het bedrijf sterk draait om het gezicht van de zaak. Denk aan een bekende eigenaar, monteur, verkoper of instructeur waar klanten speciaal voor komen. In de motorbranche werkt dit vaak goed, omdat vertrouwen en persoonlijk contact belangrijk zijn.</p>
+<p>Twijfel je? Gebruik het logo als profielfoto en laat de mensen achter het bedrijf terugkomen in je Reels, stories en highlights.</p>
+<h2 id="instagram-look">Hoe moet je Instagram eruitzien als motorbedrijf?</h2>
+<p>Je Instagram hoeft niet perfect te zijn. Sterker nog: een te gelikte feed kan juist afstandelijk voelen.</p>
+<p>Wat wel belangrijk is: je pagina moet professioneel, herkenbaar en consistent zijn.</p>
+<p>Als je showroom netjes is, je motoren goed gepresenteerd zijn en je service professioneel is, dan moet je Instagram datzelfde gevoel geven.</p>
+<p><strong>Let op deze punten:</strong></p>
+<ul>
+<li>Gebruik heldere beelden</li>
+<li>Film niet alles rommelig of donker</li>
+<li>Laat motoren schoon en aantrekkelijk zien</li>
+<li>Gebruik vaste fonts en kleuren bij tekst in video's</li>
+<li>Zorg dat je logo en huisstijl regelmatig terugkomen</li>
+<li>Wissel verkoopcontent af met waardevolle en menselijke content</li>
+<li>Laat de mensen van de zaak zien</li>
+</ul>
+<p>Een motorbedrijf hoeft niet alleen maar "stoer" te communiceren. Het mag ook toegankelijk, menselijk en gezellig zijn. Juist dat zorgt ervoor dat mensen sneller langskomen.</p>
+<h2 id="wat-posten">Wat moet je posten als motorbedrijf?</h2>
+<p>De grootste fout is dat motorbedrijven alleen posten wanneer er iets verkocht moet worden.</p>
+<p>Bijvoorbeeld:</p>
+<ul>
+<li>"Nieuwe occasion binnen."</li>
+<li>"Deze occasion is net binnen."</li>
+<li>"Onderhoud nodig? Bel ons."</li>
+<li>"Actie deze week."</li>
+</ul>
+<p>Dat is niet verkeerd, maar als je alleen maar verkoopt, wordt je pagina saai. Mensen volgen je niet omdat ze elke dag reclame willen zien. Ze volgen je omdat ze motoren leuk vinden.</p>
+<p>Goede content voor motorbedrijven valt meestal in drie categorieën:</p>
+<h3 id="informatieve-content">1. Informatieve content</h3>
+<p>Dit is content waar je doelgroep iets van leert.</p>
+<p><strong>Voorbeelden:</strong></p>
+<ul>
+<li>Hoe check je je kettingspanning?</li>
+<li>Wanneer zijn je banden aan vervanging toe?</li>
+<li>Waar moet je op letten bij een gebruikte motor?</li>
+<li>Waar moet je op letten bij het kopen van een occasion?</li>
+<li>Hoe weet je of een motor goed bij je past?</li>
+<li>Waarom is een proefrit belangrijk?</li>
+<li>Welke motor past bij beginners?</li>
+<li>Wat check je voor je eerste rit na de winter?</li>
+<li>Wat moet je controleren voor je eerste rit na de winter?</li>
+</ul>
+<p>Dit soort content bouwt vertrouwen op. Je laat zien dat je verstand hebt van je vak.</p>
+<h3 id="entertainende-content">2. Entertainende content</h3>
+<p>Dit is content die mensen leuk vinden om te kijken.</p>
+<p><strong>Voorbeelden:</strong></p>
+<ul>
+<li>Een bijzondere motor die binnenkomt</li>
+<li>Een klant die zijn nieuwe motor ophaalt</li>
+<li>Een grappig moment in de showroom</li>
+<li>Een monteur die reageert op slecht onderhoud</li>
+<li>"POV: je komt alleen even kijken maar koopt toch een motor"</li>
+<li>Geluid van een mooie uitlaat</li>
+<li>Voor en na van een poetsbeurt of reparatie</li>
+<li>Een snelle showroomtour</li>
+</ul>
+<p>Entertainment hoeft niet kinderachtig te zijn. Het moet passen bij je bedrijf. In de motorbranche werkt content vaak goed als het herkenbaar, eerlijk en visueel sterk is.</p>
+<h3 id="verkoopgerichte-content">3. Verkoopgerichte content</h3>
+<p>Dit is content die direct gericht is op aanvragen, showroombezoek of verkoop.</p>
+<p><strong>Voorbeelden:</strong></p>
+<ul>
+<li>Nieuwe occasions</li>
+<li>Nieuwe occasions of voorraad</li>
+<li>Seizoensacties</li>
+<li>Onderhoudsactie voor de zomer</li>
+<li>Laatste maten van een product</li>
+<li>Nieuwe modellen of occasions binnen</li>
+<li>Motor van de week</li>
+<li>Inruil mogelijk</li>
+<li>Financiering mogelijk</li>
+<li>Afspraak maken via DM</li>
+</ul>
+<p>Verkoopcontent werkt beter als je al vertrouwen hebt opgebouwd met informatieve en entertainende content.</p>
+<h2 id="contentpijlers">Goede contentpijlers voor motorbedrijven</h2>
+<p>Een contentpijler is een vast thema waar je telkens nieuwe content over maakt. Hierdoor hoef je niet steeds opnieuw te bedenken wat je moet posten.</p>
+<p><strong>Voor motorbedrijven werken deze pijlers goed:</strong></p>
+<h3 id="voorraad-occasions">Voorraad &amp; occasions</h3>
+<p>Laat zien wat er binnenkomt. Niet alleen met een foto, maar met korte video's.</p>
+<ul>
+<li>"Net binnen: BMW R 1200 RS"</li>
+<li>"Deze occasion is interessant omdat…"</li>
+<li>"Voor wie is deze motor geschikt?"</li>
+<li>"3 dingen die opvallen aan deze motor"</li>
+<li>"Deze motor is verkocht, maar dit is waarom hij zo snel ging"</li>
+</ul>
+<h3 id="werkplaats-onderhoud">Werkplaats &amp; onderhoud</h3>
+<p>Werkplaatscontent bouwt enorm veel vertrouwen op.</p>
+<ul>
+<li>Ketting reinigen en smeren</li>
+<li>Bandenprofiel checken</li>
+<li>Remblokken vervangen</li>
+<li>Oliebeurt uitleggen</li>
+<li>Veelgemaakte onderhoudsfouten</li>
+<li>Wintercheck</li>
+<li>Zomercheck</li>
+<li>Diagnosemomenten</li>
+</ul>
+<h3 id="team-persoonlijkheid">Team &amp; persoonlijkheid</h3>
+<p>Mensen kopen van mensen. Zeker in de motorbranche.</p>
+<ul>
+<li>Stel de monteur voor</li>
+<li>Favoriete motor van de verkoper</li>
+<li>Wat rijdt de eigenaar zelf?</li>
+<li>Dag in de showroom</li>
+<li>Grappige klantvragen</li>
+<li>Medewerker kiest motor van de week</li>
+</ul>
+<h3 id="klanten-community">Klanten &amp; community</h3>
+<p>Laat zien dat er echte mensen bij je komen.</p>
+<ul>
+<li>Aflevermomenten</li>
+<li>Klant met nieuwe motor</li>
+<li>Review in beeld</li>
+<li>Klantverhaal</li>
+<li>Ride-out recap</li>
+<li>Events</li>
+<li>Lokale motorcommunity</li>
+</ul>
+<p><em>Vraag altijd toestemming voordat je klanten herkenbaar in beeld brengt.</em></p>
+<h3 id="educatie-advies">Educatie &amp; advies</h3>
+<p>Dit is perfect voor saves en vertrouwen.</p>
+<ul>
+<li>Welke motor past bij jouw rijstijl?</li>
+<li>Sportief, naked of tour: wat past bij jou?</li>
+<li>Wanneer moet je banden vervangen?</li>
+<li>Hoe kies je een eerste motor?</li>
+<li>Waar let je op bij een proefrit?</li>
+<li>Wat neem je mee op een lange rit?</li>
+</ul>
+<h2 id="contentformats">Contentformats: wat gebruik je wanneer?</h2>
+<h3 id="reels">Reels</h3>
+<p>Reels zijn ideaal voor bereik. Hiermee kom je ook bij mensen die je nog niet volgen.</p>
+<p><strong>Gebruik Reels voor:</strong></p>
+<ul>
+<li>Nieuwe voorraad</li>
+<li>Tips</li>
+<li>Showroommomenten</li>
+<li>Werkplaatsvideo's</li>
+<li>Afleveringen</li>
+<li>Snelle vergelijkingen</li>
+<li>Grappige herkenbare situaties</li>
+<li>Before/after content</li>
+</ul>
+<p>Een goede Reel hoeft niet lang te zijn. Vaak is 7 tot 20 seconden al genoeg.</p>
+<p><strong>Begin sterk. De eerste seconde moet duidelijk maken waarom iemand moet blijven kijken.</strong></p>
+<p><strong>Voorbeelden van hooks:</strong></p>
+<ul>
+<li>"Koop geen motor voordat je dit checkt."</li>
+<li>"Deze fout zien we te vaak bij motorrijders."</li>
+<li>"Deze occasion is sneller weg dan je denkt."</li>
+<li>"Zo merk je of een motor bij je past."</li>
+<li>"Dit zegt je bandenprofiel over je veiligheid."</li>
+<li>"Waarom kiezen klanten speciaal voor deze motor?"</li>
+</ul>
+<h3 id="stories">Stories</h3>
+<p>Stories zijn perfect voor dagelijks contact met je bestaande volgers.</p>
+<p><strong>Gebruik stories voor:</strong></p>
+<ul>
+<li>Nieuwe binnenkomers</li>
+<li>Snelle updates</li>
+<li>Polls</li>
+<li>Vragen beantwoorden</li>
+<li>Achter de schermen</li>
+<li>Acties</li>
+<li>Last-minute beschikbaarheid</li>
+<li>Aflevermomenten</li>
+<li>Eventdagen</li>
+</ul>
+<p>Stories hoeven minder perfect te zijn. Juist het spontane maakt het menselijk.</p>
+<h3 id="carrousels">Carrousels</h3>
+<p>Carrousels zijn handig voor uitleg en advies.</p>
+<p><strong>Voorbeelden:</strong></p>
+<ul>
+<li>"5 tips voor je eerste motor"</li>
+<li>"Checklist voor een occasion"</li>
+<li>"Zo bereid je je proefrit goed voor"</li>
+<li>"Wanneer moet je je banden vervangen?"</li>
+<li>"Welke motor past bij jouw rijstijl?"</li>
+</ul>
+<p>Carrousels worden vaak opgeslagen als ze nuttig zijn. Dat maakt ze sterk voor educatieve content.</p>
+<h3 id="foto-posts">Fotoposts</h3>
+<p>Foto's zijn nog steeds nuttig, vooral voor mooie motoren, producten en sfeer.</p>
+<p><strong>Gebruik foto posts voor:</strong></p>
+<ul>
+<li>Nieuwe motor in de showroom</li>
+<li>Klantaflevering</li>
+<li>Productfoto's</li>
+<li>Teamfoto's</li>
+<li>Eventbeelden</li>
+<li>Voorraadupdates</li>
+</ul>
+<p>Zorg wel dat je caption waarde toevoegt. Alleen "Nieuw binnen" is vaak te weinig.</p>
+<h2 id="highlights">Highlights: je Instagram als mini-website</h2>
+<p>Highlights zijn de ronde bolletjes onder je bio. Zie ze als navigatie op je profiel.</p>
+<p><strong>Voor motorbedrijven zijn dit goede highlights:</strong></p>
+<ul>
+<li>Voorraad</li>
+<li>Reviews</li>
+<li>Werkplaats</li>
+<li>Afleveringen</li>
+<li>Voorraad</li>
+<li>Proefritten</li>
+<li>Team</li>
+<li>Events</li>
+<li>FAQ</li>
+<li>Acties</li>
+</ul>
+<p>Houd het overzichtelijk. Vier tot zes goede highlights zijn vaak beter dan vijftien rommelige.</p>
+<p>Zorg ook dat je acties en voorraad up-to-date houdt. Niets is slordiger dan een actie uit 2024 die nog steeds bovenaan staat.</p>
+<h2 id="hoe-vaak-posten">Hoe vaak moet je posten?</h2>
+<p>Voor motorbedrijven is consistentie belangrijker dan perfectie.</p>
+<p><strong>Een realistische basis:</strong></p>
+<ul>
+<li>2 tot 4 Reels per week</li>
+<li>3 tot 7 stories per week</li>
+<li>1 carrousel of foto post per week</li>
+</ul>
+<p><strong>Lukt dat niet? Begin kleiner.</strong></p>
+<p>Bijvoorbeeld:</p>
+<ul>
+<li>1 Reel per week</li>
+<li>2 stories per week</li>
+<li>1 post per week</li>
+</ul>
+<p>Het belangrijkste is dat je blijft posten. Eén goede post per maand is te weinig om top-of-mind te blijven. Maar elke dag iets slechts posten werkt ook niet.</p>
+<p>Zoek de balans: genoeg zichtbaar zijn, zonder rommel te plaatsen.</p>
+<h2 id="instagram-funnels">Instagram funnels voor motorbedrijven</h2>
+<p>Een funnel klinkt ingewikkeld, maar voor motorbedrijven kun je het simpel houden.</p>
+<h3 id="top-funnel">Top of funnel: aandacht</h3>
+<p>Dit is content voor bereik. Mensen kennen je nog niet, maar vinden de video interessant.</p>
+<ul>
+<li>"5 fouten bij het kopen van je eerste motor"</li>
+<li>"Deze motor klinkt beter dan verwacht"</li>
+<li>"Wat je banden zeggen over je rijstijl"</li>
+<li>"POV: je komt alleen kijken en gaat met een motor naar huis"</li>
+</ul>
+<p><em>Doel: views, shares, nieuwe volgers.</em></p>
+<h3 id="middle-funnel">Middle of funnel: vertrouwen</h3>
+<p>Dit is content waardoor mensen jou beter leren kennen.</p>
+<ul>
+<li>Showroomtour</li>
+<li>Teamvideo</li>
+<li>Werkplaatsproces</li>
+<li>Klantverhaal</li>
+<li>Uitleg over garantie</li>
+<li>Waarom jullie bepaalde merken verkopen</li>
+<li>Hoe jullie occasions controleren</li>
+</ul>
+<p><em>Doel: vertrouwen, herkenning, profielbezoek.</em></p>
+<h3 id="bottom-funnel">Bottom of funnel: aanvraag of verkoop</h3>
+<p>Dit is content met een duidelijke actie.</p>
+<ul>
+<li>"Deze motor staat nu klaar voor proefrit"</li>
+<li>"Nog 3 plekken beschikbaar voor onderhoud deze week"</li>
+<li>"Nieuwe occasions klaar voor proefrit"</li>
+<li>"Stuur 'INFO' voor de prijs"</li>
+<li>"Plan je proefrit via de link in bio"</li>
+</ul>
+<p><em>Doel: DM's, telefoontjes, websitekliks en showroombezoek.</em></p>
+<h2 id="instagram-lokaal">Hoe maak je Instagram lokaal?</h2>
+<p>De meeste motorbedrijven hoeven niet heel Nederland te bereiken. Je wilt vooral zichtbaar zijn bij motorrijders in jouw regio.</p>
+<p>Daarom moet je Instagram lokaal maken.</p>
+<p><strong>Gebruik:</strong></p>
+<ul>
+<li>Locatietags bij posts en stories</li>
+<li>Plaatsnamen in captions</li>
+<li>Lokale hashtags met mate</li>
+<li>Herkenbare routes en plekken</li>
+<li>Samenwerkingen met lokale bedrijven</li>
+<li>Lokale motorclubs of communities</li>
+<li>Events in de regio</li>
+<li>Klanten uit de buurt</li>
+</ul>
+<p><strong>Voorbeeld:</strong></p>
+<p>"Deze Yamaha MT-07 is vandaag afgeleverd aan een klant uit Amersfoort."</p>
+<p>Dat voelt direct lokaler en menselijker dan:</p>
+<p>"Vandaag weer een motor afgeleverd."</p>
+<p>Ook video's op herkenbare plekken werken goed. Denk aan de showroom, bekende wegen, tankstations, verzamelplekken of events. Let wel altijd op veiligheid en film geen gevaarlijk rijgedrag op de openbare weg.</p>
+<h2 id="trends">Trends gebruiken zonder cringe te worden</h2>
+<p>Je hoeft als motorbedrijf niet aan elke trend mee te doen.</p>
+<p>Sterker nog: als een trend niet past bij je bedrijf, moet je hem overslaan.</p>
+<p>Wat wel werkt, is een trend vertalen naar de motorbranche.</p>
+<p><strong>Voorbeelden:</strong></p>
+<ul>
+<li>Een populaire audio gebruiken bij een aflevermoment</li>
+<li>Een herkenbare "POV" maken over motorrijders</li>
+<li>Een meme-format gebruiken over onderhoud</li>
+<li>Een trend toepassen op showroomgedrag</li>
+<li>Een grappige vergelijking maken tussen type rijders</li>
+</ul>
+<p><strong>De regel is simpel: past het bij je klanten en bij je merk? Dan kun je het proberen. Voelt het geforceerd? Niet doen.</strong></p>
+<h2 id="meer-volgers">Hoe krijg je meer volgers als motorbedrijf?</h2>
+<p>Volgers groeien niet alleen online. Juist in de showroom kun je veel doen.</p>
+<p>Vraag klanten om je te volgen. Zet je Instagram op:</p>
+<ul>
+<li>De balie</li>
+<li>De kassabon</li>
+<li>De website</li>
+<li>Je e-mailhandtekening</li>
+<li>Je visitekaartje</li>
+<li>De offerte</li>
+<li>De werkplaatsbalie</li>
+<li>Een bordje in de showroom</li>
+<li>Stickers of flyers bij afleveringen</li>
+</ul>
+<p>Bij een aflevering kun je simpel zeggen:</p>
+<p><em>"Vinden jullie het leuk als we deze aflevering op Instagram zetten? Dan taggen we je ook meteen."</em></p>
+<p>Zo bouw je op een natuurlijke manier volgers en content op.</p>
+<h2 id="samenwerken">Samenwerken met lokale motorrijders en creators</h2>
+<p>Influencer marketing hoeft niet groot of duur te zijn. Voor motorbedrijven werken kleine lokale creators vaak beter dan grote influencers.</p>
+<p><strong>Denk aan:</strong></p>
+<ul>
+<li>Lokale motorrijders</li>
+<li>Rijschoolhouders</li>
+<li>Motorclubs</li>
+<li>Fotografen</li>
+<li>Autogarages</li>
+<li>Lokale motorclubs</li>
+<li>Cafés waar motorrijders samenkomen</li>
+<li>Organisatoren van ride-outs</li>
+</ul>
+<p>Een samenwerking hoeft niet ingewikkeld te zijn. Nodig iemand uit, laat iets testen, maak samen content of organiseer een kleine actie.</p>
+<p><strong>Belangrijk: kies mensen die echt bij je bedrijf passen. Een lokale rijder met 2.000 betrokken volgers kan waardevoller zijn dan een groot account zonder echte band met jouw regio.</strong></p>
+<h2 id="instagram-adverteren">Instagram adverteren voor motorbedrijven</h2>
+<p>Begin niet meteen met advertenties als je profiel nog leeg of rommelig is.</p>
+<p>Als mensen via een advertentie op je profiel komen en daar alleen oude posts of losse voorraadfoto's zien, haken ze snel af.</p>
+<p><strong>Zorg eerst voor een goede organische basis:</strong></p>
+<ul>
+<li>Duidelijke bio</li>
+<li>Goede profielfoto</li>
+<li>Minimaal 9 sterke posts</li>
+<li>Actieve stories</li>
+<li>Highlights op orde</li>
+<li>Goede content van voorraad, team en werkplaats</li>
+</ul>
+<p><strong>Daarna kun je advertenties gebruiken voor:</strong></p>
+<ul>
+<li>Nieuwe voorraad</li>
+<li>Occasions</li>
+<li>Seizoensacties</li>
+<li>Onderhoudscampagnes</li>
+<li>Onderhoudscampagnes</li>
+<li>Open dagen</li>
+<li>Ride-outs</li>
+<li>Proefritten</li>
+</ul>
+<p>Promoot vooral content die organisch al goed werkt. Als een video zonder advertentiebudget al veel reacties krijgt, is de kans groter dat hij met budget ook goed presteert.</p>
+<h2 id="meten-instagram">Hoe meet je of Instagram werkt?</h2>
+<p>Niet alles is direct meetbaar, maar je kunt wel signalen volgen.</p>
+<p><strong>Let op:</strong></p>
+<ul>
+<li>Meer profielbezoeken</li>
+<li>Meer websitekliks</li>
+<li>Meer DM's</li>
+<li>Meer telefoontjes</li>
+<li>Meer reacties op stories</li>
+<li>Meer klanten die zeggen: "Ik zag jullie op Instagram"</li>
+<li>Meer aanvragen op specifieke motoren</li>
+<li>Meer bezoekers bij acties of events</li>
+<li>Meer Google-zoekopdrachten naar je bedrijfsnaam</li>
+</ul>
+<p><strong>Vraag ook gewoon aan klanten:</strong></p>
+<p><em>"Hoe heb je ons gevonden?"</em></p>
+<p>Dat klinkt simpel, maar het werkt. Veel motorbedrijven vergeten dit te vragen, terwijl het waardevolle informatie geeft.</p>
+<div class="inline-cta reveal">
+<p class="mini-label">Geen tijd om dit elke week te doen?</p>
+<h2>Laat je content niet afhangen van “als we eraan denken”.</h2>
+<p>Met MotorContent.nl plannen we één filmmoment per maand en maken we daar meerdere korte video’s uit voor Instagram, Facebook en TikTok.</p>
+<a class="btn btn-dark" href="#contact">Plan gratis content-scan <span class="arrow">→</span></a>
+</div>
+<h2 id="instagram-uitbesteden">Instagram uitbesteden als motorbedrijf</h2>
+<p>Instagram zelf doen kan prima, maar het kost tijd. Vooral als je ook nog motoren verkoopt, klanten helpt, monteert, bestellingen doet en de zaak draaiende houdt.</p>
+<p><strong>Uitbesteden kan slim zijn als je:</strong></p>
+<ul>
+<li>Te weinig tijd hebt</li>
+<li>Geen vaste contentstructuur hebt</li>
+<li>Wel veel gebeurt in de zaak, maar niemand het vastlegt</li>
+<li>Professioneler wilt overkomen</li>
+<li>Meer Reels wilt maken</li>
+<li>Meer aanvragen uit social media wilt halen</li>
+<li>Een duidelijke strategie nodig hebt</li>
+</ul>
+<p>Let wel op: een goed contentbureau maakt niet alleen "mooie video's". Het moet snappen hoe jouw motorbedrijf werkt. Wat verkoopt? Waar letten klanten op? Wat maakt jullie anders? Waarom komen mensen speciaal naar jullie?</p>
+<p>Voor motorbedrijven is branchegevoel belangrijk. Iemand moet begrijpen dat een motor niet zomaar een product is, maar emotie, vertrouwen en beleving.</p>
+<h2 id="veel-fouten">Veelgemaakte fouten bij motorbedrijven op Instagram</h2>
+<h3>Alleen voorraad posten</h3>
+<p>Nieuwe voorraad is goed, maar niet genoeg. Maak er content van. Vertel waarom een motor interessant is, voor wie hij geschikt is en wat hem bijzonder maakt.</p>
+<h3 id="fout-mensen">Te weinig mensen laten zien</h3>
+<p>Veel motorbedrijven laten alleen motoren zien. Maar klanten komen ook voor de mensen. Laat je verkopers, monteurs en klanten zien.</p>
+<h3 id="fout-cta">Geen duidelijke call-to-action</h3>
+<p>Zeg wat iemand moet doen. Bijvoorbeeld:</p>
+<ul>
+<li>Stuur ons een DM</li>
+<li>Plan een proefrit</li>
+<li>Kom langs in de showroom</li>
+<li>Bekijk de voorraad via de link</li>
+<li>Bel voor beschikbaarheid</li>
+<li>Sla deze checklist op</li>
+</ul>
+<h3 id="fout-stories">Geen stories gebruiken</h3>
+<p>Stories zijn perfect voor snelle updates. Niet alles hoeft in je feed.</p>
+<h3 id="fout-perfectie">Te perfecte content willen maken</h3>
+<p>Wachten op perfecte content zorgt vaak dat je niets post. Begin met wat je hebt en verbeter onderweg.</p>
+<h2 id="content-ideeen">20 contentideeën voor motorbedrijven</h2>
+<ol>
+<li>Motor van de week</li>
+<li>Nieuwe occasion binnen</li>
+<li>Aflevermoment met klant</li>
+<li>Voor en na onderhoud</li>
+<li>Bandencheck uitleg</li>
+<li>Kettingspanning checken</li>
+<li>Proefrit checklist</li>
+<li>Zomercheck voor je motor</li>
+<li>Winterstalling en wintercheck</li>
+<li>Veelgemaakte fouten bij eerste motor kopen</li>
+<li>Showroomtour</li>
+<li>Werkplaatsmoment</li>
+<li>Medewerker kiest favoriete motor</li>
+<li>Klantreview in beeld</li>
+<li>Event recap</li>
+<li>Ride-out aankondiging</li>
+<li>Vergelijking tussen twee motoren</li>
+<li>"Voor wie is deze motor geschikt?"</li>
+<li>Nieuwe modellen of occasions binnen</li>
+<li>FAQ: garantie, inruil, proefrit of onderhoud</li>
+</ol>
+<h2 id="conclusie">Conclusie</h2>
+<p>Instagram is voor motorbedrijven geen magische knop die direct motoren verkoopt. Het is een manier om zichtbaar te blijven, vertrouwen op te bouwen en je bedrijf menselijker te maken.</p>
+<p>Mensen willen zien bij wie ze kopen. Ze willen gevoel krijgen bij je zaak, je voorraad, je service en je team. Zeker in de motorbranche, waar passie en vertrouwen een grote rol spelen.</p>
+<p><strong>De beste Instagram-strategie voor motorbedrijven is simpel:</strong></p>
+<ul>
+<li>Laat zien wat je doet.</li>
+<li>Laat zien wie je bent.</li>
+<li>Geef waarde.</li>
+<li>Maak het herkenbaar.</li>
+<li>Blijf consistent.</li>
+</ul>
+<p>Als je dat goed doet, wordt Instagram meer dan een plek om foto's te posten. Het wordt een verlengstuk van je showroom, werkplaats en community.</p>
+<p><strong>En juist daar zit de kracht.</strong></p>
+</article>
+<aside class="toc reveal"><div class="toc-title">Inhoud</div><ul class="toc-list"><li><a href="#waarom-instagram">Waarom Instagram belangrijk is</a></li><li><a href="#profiel-basis">Profielbasis</a></li><li><a href="#wat-posten">Wat moet je posten?</a></li><li><a href="#contentpijlers">Contentpijlers</a></li><li><a href="#contentformats">Reels, stories en posts</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#hoe-vaak-posten">Hoe vaak posten?</a></li><li><a href="#instagram-funnels">Instagram funnel</a></li><li><a href="#instagram-lokaal">Lokaal zichtbaar worden</a></li><li><a href="#meer-volgers">Meer volgers</a></li><li><a href="#instagram-adverteren">Adverteren</a></li><li><a href="#meten-instagram">Resultaten meten</a></li><li><a href="#instagram-uitbesteden">Uitbesteden</a></li><li><a href="#content-ideeen">20 contentideeën</a></li><li><a href="#conclusie">Conclusie</a></li></ul><div class="toc-cta"><p>Wil je dit makkelijker maken?</p><a href="#contact">Plan gratis content-scan →</a></div></aside>
+</div>
+</div>
+</section>
+<section class="contact" id="contact">
+<div class="wrap">
+<p class="section-label reveal">Contact</p>
+<h2 class="reveal">Elke week <span class="accent-text">zichtbaar</span>, zonder zelf een contentmachine te worden.</h2>
+<p class="reveal">Plan een gratis content-scan. We kijken samen naar je huidige Instagram en wat er in jouw zaak te filmen valt. Vrijblijvend en praktisch.</p>
+<div class="reveal">
+<a class="btn btn-dark" href="mailto:f.p.yousfi@gmail.com?subject=Gratis%20content-scan%20MotorContent.nl">Plan gratis content-scan <span class="arrow">→</span></a>
+<a class="sub-cta" href="mailto:f.p.yousfi@gmail.com">Of mail direct: f.p.yousfi@gmail.com</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="logo" href="/">MotorContent.nl</a>
+<p>Social media content voor motorbedrijven.<br/>Een service van ReMaDe Studio.</p>
+</div>
+<div class="footer-links">
+<a href="/">Home</a>
+<a href="#artikel">Gids</a>
+<a href="#content-ideeen">Contentideeën</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="footer-links">
+<a href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a>
+<a href="mailto:f.p.yousfi@gmail.com">E-mail</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 MotorContent.nl — Faris Yousfi</span>
+<span>Een service van ReMaDe Studio</span>
+</div>
+</div>
+</footer>
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  if (toggle && links) {
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const sections = [...document.querySelectorAll('h2[id], h3[id]')];
+  function updateActiveTocLink() {
+    let currentSection = '';
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.45) currentSection = section.id;
+    });
+    tocLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentSection);
+    });
+  }
+  window.addEventListener('scroll', updateActiveTocLink, { passive: true });
+  window.addEventListener('load', updateActiveTocLink);
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const buttonObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('in-view', entry.isIntersecting);
+    });
+  }, { threshold: 0.75 });
+  document.querySelectorAll('.btn-dark').forEach(btn => buttonObserver.observe(btn));
+</script>
+</body>
+</html>

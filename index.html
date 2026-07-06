@@ -185,19 +185,28 @@
   /* ---------- Hero ---------- */
   .hero {
     padding: 180px 0 100px;
+    position: relative;
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.95fr;
-    gap: 60px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 56px;
     align-items: center;
   }
   .hero-reel {
-    max-width: 460px;
+    width: auto;
     justify-self: end;
-    width: 100%;
   }
   .hero-reel .placeholder { width: 100%; }
+  /* Reel schaalt mee met de viewport-hoogte, maar valt nooit buiten beeld */
+  .hero-reel video.ratio-tall {
+    display: block;
+    width: auto;
+    height: min(84vh, 820px);
+    max-width: 460px;
+    object-fit: cover;
+    margin-left: auto;
+  }
   .hero-reel .reel-frame {
     position: relative;
   }
@@ -247,8 +256,8 @@
     margin-bottom: 32px;
   }
   .hero h1 {
-    font-size: clamp(34px, 4.4vw, 60px);
-    max-width: 16ch;
+    font-size: clamp(34px, 3.5vw, 48px);
+    max-width: 14ch;
     margin-bottom: 36px;
   }
   .hero h1 em {
@@ -314,9 +323,11 @@
     justify-content: center;
     color: #b5b5b0;
     margin-left: -10px;
+    overflow: hidden;
   }
   .avatar-placeholder:first-child { margin-left: 0; }
   .avatar-placeholder svg { width: 15px; height: 15px; }
+  .avatar-placeholder img { width: 100%; height: 100%; object-fit: cover; }
   .stat-text {
     font-size: 14px;
     color: var(--grey);
@@ -327,10 +338,6 @@
     color: var(--black);
   }
 
-  /* hero image placeholder */
-  .hero-media {
-    margin-top: 90px;
-  }
   .placeholder {
     background: var(--off-white);
     border: 1px solid var(--grey-light);
@@ -437,6 +444,26 @@
     flex-shrink: 0;
   }
   .offer-card .btn { width: 100%; justify-content: center; }
+  .offer-anchor,
+  .offer-reassure {
+    color: var(--grey);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .offer-anchor { margin-top: 18px; max-width: 42ch; }
+  .offer-reassure {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .scarcity-note {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--grey-light);
+    background: var(--off-white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.55;
+  }
 
   .offer-side h3 {
     font-size: 22px;
@@ -465,6 +492,42 @@
     margin-top: 32px;
     font-size: 14px;
     color: var(--grey);
+  }
+
+  /* ---------- Hoe werkt het ---------- */
+  .process {
+    background: var(--off-white);
+  }
+  .process-grid,
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .process-card,
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--grey-light);
+    border-radius: 4px;
+    padding: 32px;
+  }
+  .process-card .num {
+    display: block;
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 18px;
+    margin-bottom: 26px;
+  }
+  .process-card h3,
+  .faq-item h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .process-card p,
+  .faq-item p {
+    color: var(--grey);
+    font-size: 15px;
   }
 
   /* ---------- Reviews (testimonials) ---------- */
@@ -545,6 +608,7 @@
     overflow: hidden;
   }
   .attr-avatar svg { width: 18px; height: 18px; }
+  .attr-avatar img { width: 100%; height: 100%; object-fit: cover; }
   .attr-role {
     display: block;
     font-size: 12px;
@@ -560,6 +624,60 @@
     color: var(--white);
   }
 
+  /* ---------- Videovoorbeelden (reel-cards) ---------- */
+  .case-track.reverse { animation-direction: reverse; }
+  .case-track .reel-card { flex: 0 0 300px; margin-right: 24px; }
+  a.reel-card { display: block; text-decoration: none; color: var(--white); }
+  .reel-card .rc-client {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .reel-card .rc-name {
+    font-family: "transducer-extended", "transducer", sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--white);
+  }
+  .reel-card .rc-type { font-size: 13px; color: #8a8a8a; }
+  .reel-card .placeholder {
+    background: #161616;
+    border-color: #2c2c2c;
+    color: #6b6b6b;
+    transition: border-color 0.3s;
+  }
+  .reel-card .placeholder img,
+  .reel-card .placeholder video { width: 100%; height: 100%; object-fit: cover; }
+  a.reel-card:hover .placeholder { border-color: var(--accent); }
+  .reel-card .rc-caption {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .reel-card .rc-views {
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+  }
+  .reel-card .rc-views svg { flex-shrink: 0; color: var(--accent); }
+  .reel-card .rc-link {
+    font-size: 13px;
+    color: #a3a3a3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s;
+  }
+  .reel-card .rc-link .arrow { transition: transform 0.4s var(--ease); display: inline-block; }
+  a.reel-card:hover .rc-link { color: var(--accent); }
+  a.reel-card:hover .rc-link .arrow { transform: translate(3px, -3px); }
   /* ---------- Over mij ---------- */
   .about-grid {
     display: grid;
@@ -664,9 +782,17 @@
   }
   .contact .sub-cta:hover { color: var(--white); border-color: var(--white); }
 
+  .contact-risk {
+    margin-top: 22px;
+    color: #d4d4d0;
+    font-size: 14px;
+  }
+
   /* ---------- Footer ---------- */
   footer {
     padding: 80px 0 50px;
+    background: var(--black);
+    color: var(--white);
   }
   .footer-grid {
     display: flex;
@@ -677,8 +803,9 @@
     padding-bottom: 60px;
   }
   .footer-brand .logo { font-size: 19px; }
+  footer .logo { color: var(--white); }
   .footer-brand p {
-    color: var(--grey);
+    color: #a3a3a3;
     font-size: 14px;
     margin-top: 14px;
     line-height: 1.7;
@@ -689,22 +816,22 @@
     gap: 12px;
   }
   .footer-links a {
-    color: var(--grey);
+    color: #a3a3a3;
     text-decoration: none;
     font-size: 15px;
     transition: color 0.3s;
     width: fit-content;
   }
-  .footer-links a:hover { color: var(--black); }
+  .footer-links a:hover { color: var(--white); }
   .footer-bottom {
-    border-top: 1px solid var(--grey-light);
+    border-top: 1px solid #262626;
     padding-top: 30px;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
     font-size: 13px;
-    color: var(--grey);
+    color: #8a8a8a;
   }
 
   /* ---------- Animatie ---------- */
@@ -723,10 +850,12 @@
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
     section { padding: 90px 0; }
+
     .hero { padding: 150px 0 80px; }
     .hero-grid { grid-template-columns: 1fr; gap: 60px; }
-    .hero-reel { justify-self: start; max-width: 380px; }
-    .offer-grid, .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    /* Hero-video alleen op desktop; op mobiel verborgen */
+    .hero-reel { display: none; }
+    .offer-grid, .about-grid, .process-grid, .faq-grid { grid-template-columns: 1fr; gap: 24px; }
     .case-carousel {
       overflow: visible;
       padding: 0 24px;
@@ -741,7 +870,8 @@
       animation: none;
       transform: none;
     }
-    .case-track .case-item { flex: none; width: 100%; margin-right: 0; margin-bottom: 44px; }
+    .case-track .case-item,
+    .case-track .reel-card { flex: none; width: 100%; margin-right: 0; margin-bottom: 44px; }
     .case-track .case-clone { display: none; }
     .about-media { max-width: 420px; }
   }
@@ -778,9 +908,23 @@
 
   @media (max-width: 560px) {
     .wrap { padding: 0 20px; }
-    .hero { padding: 130px 0 70px; }
-    .hero h1 { font-size: clamp(19px, 6.2vw, 34px); }
-    .hero-sub { font-size: 18px; }
+    /* Compactere, strakkere hero-spacing op mobiel */
+    .hero { padding: 96px 20px 56px; }
+    .hero-label { margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(19px, 6.2vw, 34px); margin-bottom: 20px; }
+    .hero-sub { font-size: 18px; margin-bottom: 16px; }
+    .hero-text { margin-bottom: 26px; }
+    .hero-price { margin-bottom: 24px; }
+    .hero-ctas { margin-bottom: 22px; }
+    .hero-ctas .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 18px;
+      font-size: 11px;
+      line-height: 1.25;
+      letter-spacing: 0.045em;
+      gap: 8px;
+    }
     .section-head { margin-bottom: 48px; }
     .section-head h2 { font-size: clamp(19px, 6vw, 34px); }
     .section-head .sub { font-size: 16px; }
@@ -804,10 +948,12 @@
     </button>
     <nav class="nav-links" id="navLinks">
       <a href="#aanbod">Aanbod</a>
+      <a href="#werk">Werk</a>
       <a href="#cases">Reviews</a>
       <a href="#over-mij">Over mij</a>
+      <a href="/instagram-motorbedrijven-verbeterd.html">Gids</a>
       <a href="#contact">Contact</a>
-      <a href="#contact" class="btn btn-dark">Plan gratis content-scan</a>
+      <a href="#contact" class="btn btn-dark">Gratis content-idee&euml;n</a>
     </nav>
   </div>
 </header>
@@ -821,15 +967,14 @@
         <h1 class="reveal d1">Social media content voor <em>motorbedrijven.</em></h1>
         <p class="hero-sub reveal d2">Elke week zichtbaar op Instagram, Facebook en TikTok met professionele korte video&rsquo;s.</p>
         <p class="hero-text reveal d2">MotorContent.nl helpt motorzaken, dealers en rijscholen met korte social media video&rsquo;s. We komen 1x per maand langs, filmen op locatie en maken 4 kant-en-klare video&rsquo;s die je direct kunt plaatsen.</p>
-        <p class="hero-price reveal d3">Vanaf &euro;500 per maand</p>
         <div class="hero-ctas reveal d3">
-          <a href="#contact" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
+          <a href="#contact" class="btn btn-dark">Ontvang 4 gratis content-idee&euml;n <span class="arrow">&rarr;</span></a>
         </div>
         <div class="trust-stat reveal d3">
           <div class="avatar-stack">
-            <span class="avatar-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
-            <span class="avatar-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
-            <span class="avatar-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+            <span class="avatar-placeholder"><img src="media/kees-haak.png" alt=""></span>
+            <span class="avatar-placeholder"><img src="media/galilee.jpg" alt=""></span>
+            <span class="avatar-placeholder"><img src="media/hublogiq.jpg" alt=""></span>
           </div>
           <span class="stat-text"><strong>+22</strong> klanten geholpen</span>
         </div>
@@ -837,26 +982,98 @@
 
       <div class="hero-reel reveal d2">
         <div class="reel-frame">
-          <!-- Vervang deze placeholder later door:
-               <video class="ratio-tall" src="highlight-reel.mp4" autoplay muted loop playsinline style="width:100%;object-fit:cover;border-radius:4px;"></video> -->
-          <div class="placeholder ratio-tall">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-            <span class="placeholder-note">Video: highlight reel</span>
-          </div>
-          <div class="play-badge"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-        </div>
-        <div class="reel-caption">
-          <span class="reel-title">Highlight reel</span>
-          <span class="reel-tag">9:16 &mdash; 30 sec</span>
+          <video class="ratio-tall" src="media/hero-reel.mp4" autoplay muted loop playsinline></video>
         </div>
       </div>
     </div>
 
-    <div class="hero-media reveal">
-      <div class="placeholder ratio-wide">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
-        <span class="placeholder-note">Beeld: filmen op locatie</span>
-      </div>
+  </div>
+</section>
+
+<!-- ================= WERK / VIDEOVOORBEELDEN ================= -->
+<section id="werk" class="cases">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-label">Werk</p>
+      <h2>Video&rsquo;s die we al <span class="serif">maakten.</span></h2>
+      <p class="sub">Een greep uit de korte video&rsquo;s die we voor motorbedrijven draaiden &mdash; klik door naar de originele post.</p>
+    </div>
+  </div>
+
+  <!-- Per video: vervang de klantnaam, het aantal views en de href door de echte social-link.
+       Vervang de placeholder-div door een posterbeeld of <video> als je die hebt. -->
+  <div class="case-carousel">
+    <div class="case-track reverse">
+      <a class="reel-card" href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <div class="rc-client">
+          <span class="rc-name">Klantnaam</span>
+          <span class="rc-type">Motorzaak</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: showroom</span>
+        </div>
+        <div class="rc-caption">
+          <span class="rc-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>24.500 views</span>
+          <span class="rc-link">Bekijk op Instagram <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+      <a class="reel-card" href="https://www.tiktok.com/" target="_blank" rel="noopener">
+        <div class="rc-client">
+          <span class="rc-name">Klantnaam</span>
+          <span class="rc-type">Motordealer</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: werkplaats</span>
+        </div>
+        <div class="rc-caption">
+          <span class="rc-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>18.200 views</span>
+          <span class="rc-link">Bekijk op TikTok <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+      <a class="reel-card" href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <div class="rc-client">
+          <span class="rc-name">Klantnaam</span>
+          <span class="rc-type">Rijschool</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: team &amp; verhaal</span>
+        </div>
+        <div class="rc-caption">
+          <span class="rc-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>31.700 views</span>
+          <span class="rc-link">Bekijk op Instagram <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+      <a class="reel-card" href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <div class="rc-client">
+          <span class="rc-name">Klantnaam</span>
+          <span class="rc-type">Motorkledingwinkel</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: nieuwe collectie</span>
+        </div>
+        <div class="rc-caption">
+          <span class="rc-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>12.900 views</span>
+          <span class="rc-link">Bekijk op Instagram <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+      <a class="reel-card" href="https://www.tiktok.com/" target="_blank" rel="noopener">
+        <div class="rc-client">
+          <span class="rc-name">Klantnaam</span>
+          <span class="rc-type">Motorzaak</span>
+        </div>
+        <div class="placeholder ratio-tall">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="placeholder-note">Video: klant in beeld</span>
+        </div>
+        <div class="rc-caption">
+          <span class="rc-views"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>27.300 views</span>
+          <span class="rc-link">Bekijk op TikTok <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -876,6 +1093,7 @@
       <div class="offer-card reveal">
         <p class="plan-name">Maandpakket</p>
         <p class="offer-price">&euro;500 <span>per maand</span></p>
+        <p class="offer-anchor">Minder dan de marge op &eacute;&eacute;n verkochte motor. Een losse videograaf kost je dit al snel per dagdeel; hier krijg je elke maand intake, strategie, een filmdag, montage, hooks, captions en 4 video&rsquo;s voor.</p>
         <ul>
           <li>1 filmmoment per maand op locatie</li>
           <li>4 korte video&rsquo;s per maand</li>
@@ -886,7 +1104,9 @@
           <li>Editen en posten</li>
           <li>Klaar om te plaatsen</li>
         </ul>
-        <a href="#contact" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
+        <a href="#contact" class="btn btn-dark">Ontvang 4 gratis content-idee&euml;n <span class="arrow">&rarr;</span></a>
+        <p class="offer-reassure">Maandelijks opzegbaar &middot; Geen contract &middot; Eerste filmdag niet tevreden? Je betaalt niks.</p>
+        <p class="scarcity-note"><strong>Beperkte plekken:</strong> ik werk met maximaal 6 motorbedrijven tegelijk en neem per regio maar &eacute;&eacute;n motorbedrijf aan.</p>
       </div>
 
       <div class="offer-side reveal d1">
@@ -897,6 +1117,35 @@
           <li><span class="num">03</span> Eventuele acties of onderwerpen die aandacht moeten krijgen</li>
         </ul>
         <p class="side-note">Meer niet. Wij regelen de rest: van idee tot kant-en-klare video.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOE WERKT HET ================= -->
+<section id="hoe-werkt-het" class="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-label">Hoe werkt het</p>
+      <h2>Zo weinig mogelijk <span class="serif">gedoe.</span></h2>
+      <p class="sub">Jij hoeft geen contentmachine te worden. We maken het proces simpel, zodat je zaak zichtbaar wordt terwijl jij gewoon doorwerkt.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <span class="num">01</span>
+        <h3>Gratis intake op locatie</h3>
+        <p>Ik kom langs, kijk wat er in jouw zaak te filmen valt en geef je direct 4 gratis content-idee&euml;n.</p>
+      </div>
+      <div class="process-card reveal d1">
+        <span class="num">02</span>
+        <h3>E&eacute;n filmmoment</h3>
+        <p>We filmen showroom, werkplaats, voorraad, team of actie. Jij doet gewoon je werk; ik stuur het filmen aan.</p>
+      </div>
+      <div class="process-card reveal d2">
+        <span class="num">03</span>
+        <h3>4 video&rsquo;s klaar</h3>
+        <p>Je krijgt korte video&rsquo;s met hooks, captions en plaatsklare edits voor Instagram, Facebook en TikTok.</p>
       </div>
     </div>
   </div>
@@ -919,7 +1168,7 @@
         <p class="quote-text">Faris is een jongeman, gedreven in zijn vak, betrouwbaar en erg creatief. Wij zijn erg blij dat we uiteindelijk een samenwerking met hem zijn aangegaan. Hij is ambitieus en vooral altijd meedenkend. Iemand waar je op kunt bouwen en zijn prijzen zijn ook goed.</p>
         <div class="quote-attribution">
           <div class="attr-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            <img src="media/umad.jpg" alt="Restyle Wear B.V.">
           </div>
           <div class="attr-info">
             <span class="attr-role">Directeur motorkledingzaak</span>
@@ -932,7 +1181,7 @@
         <p class="quote-text">Top samenwerking met Faris. Zowel in m&rsquo;n motor en entertainment bedrijven een fijne partner voor social media content!</p>
         <div class="quote-attribution">
           <div class="attr-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+            <img src="media/kees-haak.png" alt="Bike Company Motoren Soest">
           </div>
           <div class="attr-info">
             <span class="attr-company">Bike Company Motoren Soest</span>
@@ -944,7 +1193,7 @@
         <p class="quote-text">Di&euml;theek is erg blij met het eindresultaat van de drie video&rsquo;s. We hebben ze al in gebruik!</p>
         <div class="quote-attribution">
           <div class="attr-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+            <img src="media/dietheek.jpg" alt="Di&euml;theek Nederland">
           </div>
           <div class="attr-info">
             <span class="attr-company">Di&euml;theek Nederland</span>
@@ -956,7 +1205,7 @@
         <p class="quote-text">Het was een erg leuke en succesvolle fotoshoot! We zijn er blij mee.</p>
         <div class="quote-attribution">
           <div class="attr-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+            <img src="media/kasba.jpg" alt="Band Kasba">
           </div>
           <div class="attr-info">
             <span class="attr-company">Band Kasba</span>
@@ -968,7 +1217,7 @@
         <p class="quote-text">We hebben het genoegen gehad om op meerdere gelegenheden met Re-MaDe samen te werken en zijn altijd onder de indruk geweest van de kwaliteit van hun werk.</p>
         <div class="quote-attribution">
           <div class="attr-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+            <img src="media/galilee.jpg" alt="Galilee">
           </div>
           <div class="attr-info">
             <span class="attr-company">Galilee</span>
@@ -980,13 +1229,65 @@
         <p class="quote-text">We hadden een geweldige ervaring tijdens het werken met Re-Made Studio. Ze waren professioneel en efficient, en we waren zeer tevreden met het werkproces.</p>
         <div class="quote-attribution">
           <div class="attr-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>
+            <img src="media/hublogiq.jpg" alt="Hublogiq">
           </div>
           <div class="attr-info">
             <span class="attr-company">Hublogiq</span>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-label">FAQ</p>
+      <h2>Veelgestelde <span class="serif">vragen.</span></h2>
+      <p class="sub">De belangrijkste bezwaren vooraf beantwoord, zodat je weet waar je aan toe bent.</p>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <h3>Moet ik zelf voor de camera?</h3>
+        <p>Alleen als dat past. We kunnen ook motoren, werkplaatsmomenten, voorraad, details en klantvragen filmen.</p>
+      </div>
+      <div class="faq-item reveal d1">
+        <h3>Zit ik ergens aan vast?</h3>
+        <p>Nee. Het pakket is maandelijks opzegbaar en zonder lang contract.</p>
+      </div>
+      <div class="faq-item reveal d2">
+        <h3>Wat als ik de eerste filmdag niet tevreden ben?</h3>
+        <p>Dan betaal je niks. Ik draag dat risico, omdat de eerste ervaring meteen goed moet voelen.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Wie plaatst de video&rsquo;s?</h3>
+        <p>Je krijgt alles klaar om te plaatsen. Als je wilt, kan ik het posten ook meenemen in de maandelijkse aanpak.</p>
+      </div>
+      <div class="faq-item reveal d1">
+        <h3>Hoeveel tijd kost dit mij?</h3>
+        <p>Meestal alleen een korte intake en &eacute;&eacute;n filmmoment per maand. Daarna regel ik de rest.</p>
+      </div>
+      <div class="faq-item reveal d2">
+        <h3>Kan mijn concurrent dit ook krijgen?</h3>
+        <p>Niet in dezelfde regio. Ik neem per regio maar &eacute;&eacute;n motorbedrijf aan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="reveal d1">Elke week <span class="accent-text">zichtbaar</span>, zonder er zelf een contentmachine van te maken.</h2>
+    <p class="reveal d2">Vraag 4 gratis content-idee&euml;n aan. Ik kom langs voor een intake en kijk wat er in jouw zaak te filmen valt.</p>
+    <div class="reveal d3">
+      <a href="mailto:f.p.yousfi@gmail.com?subject=4%20gratis%20content-ideeen%20MotorContent.nl" class="btn btn-dark">Ontvang 4 gratis content-idee&euml;n <span class="arrow">&rarr;</span></a>
+      <p class="contact-risk">Maandelijks opzegbaar &middot; Geen contract &middot; Eerste filmdag niet tevreden? Je betaalt niks.</p>
+      <a href="mailto:f.p.yousfi@gmail.com" class="sub-cta">Of mail direct: f.p.yousfi@gmail.com</a>
     </div>
   </div>
 </section>
@@ -1021,19 +1322,6 @@
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
-<section id="contact" class="contact">
-  <div class="wrap">
-    <p class="section-label reveal">Contact</p>
-    <h2 class="reveal d1">Elke week <span class="accent-text">zichtbaar</span>, zonder er zelf een contentmachine van te maken.</h2>
-    <p class="reveal d2">Plan een gratis content-scan. We kijken samen naar je huidige social media en wat er in jouw zaak te filmen valt. Vrijblijvend, binnen 30 minuten.</p>
-    <div class="reveal d3">
-      <a href="mailto:f.p.yousfi@gmail.com?subject=Gratis%20content-scan%20MotorContent.nl" class="btn btn-dark">Plan gratis content-scan <span class="arrow">&rarr;</span></a>
-      <a href="mailto:f.p.yousfi@gmail.com" class="sub-cta">Of mail direct: f.p.yousfi@gmail.com</a>
-    </div>
-  </div>
-</section>
-
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
@@ -1044,8 +1332,10 @@
       </div>
       <div class="footer-links">
         <a href="#aanbod">Aanbod</a>
+        <a href="#werk">Werk</a>
         <a href="#cases">Reviews</a>
         <a href="#over-mij">Over mij</a>
+        <a href="/instagram-motorbedrijven-verbeterd.html">Gids</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="footer-links">
@@ -1089,17 +1379,16 @@
     document.querySelectorAll('.btn').forEach(b => btnObserver.observe(b));
   }
 
-  // ---------- Cases carrousel: dupliceer kaarten voor naadloze loop ----------
-  const caseTrack = document.querySelector('.case-track');
-  if (caseTrack) {
-    caseTrack.querySelectorAll('.case-item').forEach(item => {
+  // ---------- Carrousels: dupliceer kaarten voor naadloze loop ----------
+  document.querySelectorAll('.case-track').forEach(track => {
+    Array.from(track.children).forEach(item => {
       const clone = item.cloneNode(true);
       clone.classList.add('case-clone');
       clone.setAttribute('aria-hidden', 'true');
       clone.setAttribute('tabindex', '-1');
-      caseTrack.appendChild(clone);
+      track.appendChild(clone);
     });
-  }
+  });
 
   // ---------- GSAP animaties ----------
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1155,7 +1444,7 @@
     // --- Hero (direct bij laden) ---
     gsap.from(splitWords(document.querySelector('.hero h1')),
       Object.assign({}, rideIn, { stagger: 0.05, delay: 0.15 }));
-    gsap.from(['.hero-label', '.hero-sub', '.hero-text', '.hero-price', '.hero-ctas', '.trust-stat'], {
+    gsap.from(['.hero-label', '.hero-sub', '.hero-text', '.hero-ctas', '.trust-stat'], {
       x: -34, opacity: 0, duration: 0.75, ease: 'power3.out', stagger: 0.09, delay: 0.35, clearProps: 'transform'
     });
     gsap.from('.hero-reel', { opacity: 0, duration: 1.3, ease: 'power2.out', delay: 0.6 });
@@ -1183,11 +1472,12 @@
     slideIn('.need-list li', { scrollTrigger: { trigger: '.need-list', start: 'top 85%', once: true } });
     slideIn('.offer-side .side-note', { scrollTrigger: { trigger: '.offer-side', start: 'top 80%', once: true } });
 
-    // Cases carrousel: rustige fade-in van het geheel
-    fadeIn('.case-carousel', { scrollTrigger: { trigger: '#cases', start: 'top 80%', once: true } });
+    // Carrousels: rustige fade-in van het geheel, elk op de eigen sectie
+    document.querySelectorAll('.case-carousel').forEach(car => {
+      fadeIn(car, { scrollTrigger: { trigger: car.closest('section'), start: 'top 80%', once: true } });
+    });
 
     // Overige beelden: simpele fade in
-    fadeIn('.hero-media .placeholder');
     fadeIn('.about-media .placeholder');
 
     // Over mij + contact tekst
